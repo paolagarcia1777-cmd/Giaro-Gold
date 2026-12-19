@@ -12,7 +12,8 @@
     "datos": "npm run catalogo && npm run mayorista && npm run precios && npm run construir",
     "actualizar-precios": "npm run mayorista && npm run precios && npm run construir",
     "dev": "npm run construir && node scripts/servidor.mjs",
-    "test": "node --test scripts/precios.test.mjs"
+    "test": "node --test scripts/precios.test.mjs",
+    "publicar": "node scripts/publicar.mjs"
   },
   "dependencies": {
     "mupdf": "^1.26.0",

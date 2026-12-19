@@ -47,6 +47,7 @@ npm run dev                 # construye y abre http://localhost:3000
 npm run actualizar-precios  # vuelve a leer al mayorista, recalcula precios y reconstruye
 npm run datos               # todo desde cero (PDF + mayorista + precios + sitio)
 npm test                    # pruebas de la regla de precios
+npm run publicar -- "mensaje"   # construye, revisa y sube a GitHub (Cloudflare publica solo)
 ```
 
 - **Cambió tu catálogo de Canva:** exporta el PDF, guárdalo como `fuentes/catalogo-giaro-gold.pdf` y corre `npm run datos`.
@@ -81,16 +82,20 @@ La primera vez tarda alrededor de un minuto; después usa la caché guardada en 
 `precio_venta = (precio_mayorista × (1 + margen)) + envío`, redondeado hacia arriba al múltiplo de `redondeo`. Los tres valores están en `config/precios.json` (privado).
 El costo y la URL del mayorista **nunca** se publican. `construir.mjs` solo copia una lista blanca de campos, y al final revisa que nada de `dist/` contenga costos ni los datos de `config/privado.json`. Si encuentra algo, se detiene.
 
-## Subir cambios a GitHub
+## Subir cambios a GitHub (y publicarlos)
 
-El repositorio es https://github.com/paolagarcia1777-cmd/Giaro-Gold. Después de cualquier cambio:
+El repositorio es https://github.com/paolagarcia1777-cmd/Giaro-Gold. Después de cualquier cambio, revisa en `npm run dev` y luego:
 
 ```bash
-npm run construir             # deja dist/ al día (y revisa que no haya costos)
-git add -A
-git commit -m "Describe el cambio"
-git push
+npm run publicar -- "Describe aquí lo que cambiaste"
 ```
+
+Ese atajo (`scripts/publicar.mjs`) aplica tus ajustes, revisa la regla de precios, construye `dist/`, comprueba que no se suba ningún archivo privado ni dato del mayorista, guarda el cambio y lo sube. Cloudflare lo publica en 1–2 minutos. Si algo falla, no sube nada.
+- Sin mensaje (`npm run publicar`) usa uno con la fecha.
+- `npm run publicar -- --prueba` hace todo menos subir y te muestra qué archivos se subirían.
+- Para traer precios nuevos del mayorista, corre antes `npm run actualizar-precios`.
+
+A mano sería: `npm run precios`, `npm run construir`, `git add -A`, `git commit -m "…"` y `git push`.
 
 ## Publicar en Cloudflare Pages (gratis, sin límite de visitas)
 
