@@ -1,14 +1,16 @@
-# Archivos de configuración con credenciales/claves
-js/config.js
-.env
-.env.local
-
-# Archivos del sistema y del editor
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# Dependencias (por si luego usas Node.js/npm)
 node_modules/
-dist/
+.cache/
+.tmp/
+.qodo/
+
+# El PDF de Canva pesa ~60 MB: se guarda aparte, no en el repositorio
+fuentes/*.pdf
+
+# PRIVADO: costos, margen y datos del mayorista. Se quedan solo en tu computador.
+config/precios.json
+config/privado.json
+data/productos.json
+data/reporte.md
+data/fuente/mayorista.json
+
+# dist/ SÍ se sube: es el sitio listo (sin costos) que publica Cloudflare Pages.

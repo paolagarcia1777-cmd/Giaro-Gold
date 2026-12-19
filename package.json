@@ -1,0 +1,24 @@
+{
+  "name": "giaro-gold-catalogo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catálogo web de Giaro Gold (oro laminado 18k) con pedidos por WhatsApp",
+  "type": "module",
+  "scripts": {
+    "catalogo": "node scripts/extraer-catalogo.mjs",
+    "mayorista": "node scripts/extraer-mayorista.mjs",
+    "precios": "node scripts/generar-json.mjs",
+    "construir": "node scripts/construir.mjs",
+    "datos": "npm run catalogo && npm run mayorista && npm run precios && npm run construir",
+    "actualizar-precios": "npm run mayorista && npm run precios && npm run construir",
+    "dev": "npm run construir && node scripts/servidor.mjs",
+    "test": "node --test scripts/precios.test.mjs"
+  },
+  "dependencies": {
+    "mupdf": "^1.26.0",
+    "sharp": "^0.34.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

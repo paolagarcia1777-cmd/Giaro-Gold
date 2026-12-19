@@ -1,0 +1,1303 @@
+{
+  "fuente": "catalogo-giaro-gold.pdf",
+  "extraido": "2026-12-18T21:42:25.823Z",
+  "paginas_arma_tu_pulsera": [
+    "img/arma-tu-pulsera/pagina-58.webp",
+    "img/arma-tu-pulsera/pagina-59.webp",
+    "img/arma-tu-pulsera/pagina-61.webp",
+    "img/arma-tu-pulsera/pagina-62.webp",
+    "img/arma-tu-pulsera/pagina-63.webp"
+  ],
+  "productos": [
+    {
+      "id": "GG-001",
+      "tipo": "propio",
+      "nombre": "Pulsera espiral",
+      "referencia": "GG-001",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-001-pulsera-espiral.webp"
+      ],
+      "miniatura": "img/tejidos/GG-001-pulsera-espiral-480.webp",
+      "precio_base": 90000,
+      "pagina_catalogo": 2,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-002",
+      "tipo": "propio",
+      "nombre": "Pulsera nudos plana",
+      "referencia": "GG-002",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-002-pulsera-nudos-plana.webp"
+      ],
+      "miniatura": "img/tejidos/GG-002-pulsera-nudos-plana-480.webp",
+      "precio_base": 80000,
+      "pagina_catalogo": 2,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-003",
+      "tipo": "propio",
+      "nombre": "Pulsera avión",
+      "referencia": "GG-003",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-003-pulsera-avion.webp"
+      ],
+      "miniatura": "img/tejidos/GG-003-pulsera-avion-480.webp",
+      "precio_base": 105000,
+      "pagina_catalogo": 3,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-004",
+      "tipo": "propio",
+      "nombre": "Anillo de un carril #3",
+      "referencia": "GG-004",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-004-anillo-de-un-carril-3.webp"
+      ],
+      "miniatura": "img/tejidos/GG-004-anillo-de-un-carril-3-480.webp",
+      "precio_base": 40000,
+      "pagina_catalogo": 3,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-005",
+      "tipo": "propio",
+      "nombre": "Pulsera espiral",
+      "referencia": "GG-005",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-005-pulsera-espiral.webp"
+      ],
+      "miniatura": "img/tejidos/GG-005-pulsera-espiral-480.webp",
+      "precio_base": 95000,
+      "pagina_catalogo": 4,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-006",
+      "tipo": "propio",
+      "nombre": "Pulsera tejido plano",
+      "referencia": "GG-006",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-006-pulsera-tejido-plano.webp"
+      ],
+      "miniatura": "img/tejidos/GG-006-pulsera-tejido-plano-480.webp",
+      "precio_base": 50000,
+      "pagina_catalogo": 5,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-007",
+      "tipo": "propio",
+      "nombre": "Pulsera con nudos",
+      "referencia": "GG-007",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-007-pulsera-con-nudos.webp"
+      ],
+      "miniatura": "img/tejidos/GG-007-pulsera-con-nudos-480.webp",
+      "precio_base": 50000,
+      "pagina_catalogo": 5,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-008",
+      "tipo": "propio",
+      "nombre": "Pulsera tejido plano",
+      "referencia": "GG-008",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-008-pulsera-tejido-plano.webp"
+      ],
+      "miniatura": "img/tejidos/GG-008-pulsera-tejido-plano-480.webp",
+      "precio_base": 150000,
+      "pagina_catalogo": 6,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-009",
+      "tipo": "propio",
+      "nombre": "Pulsera tejido plano",
+      "referencia": "GG-009",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-009-pulsera-tejido-plano.webp"
+      ],
+      "miniatura": "img/tejidos/GG-009-pulsera-tejido-plano-480.webp",
+      "precio_base": 110000,
+      "pagina_catalogo": 6,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-010",
+      "tipo": "propio",
+      "nombre": "Pulsera dama",
+      "referencia": "GG-010",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-010-pulsera-dama.webp"
+      ],
+      "miniatura": "img/tejidos/GG-010-pulsera-dama-480.webp",
+      "precio_base": 70000,
+      "pagina_catalogo": 7,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-011",
+      "tipo": "propio",
+      "nombre": "Pulsera tejido plano",
+      "referencia": "GG-011",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-011-pulsera-tejido-plano.webp"
+      ],
+      "miniatura": "img/tejidos/GG-011-pulsera-tejido-plano-480.webp",
+      "precio_base": 140000,
+      "pagina_catalogo": 8,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-012",
+      "tipo": "propio",
+      "nombre": "Pulsera tejido plano",
+      "referencia": "GG-012",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-012-pulsera-tejido-plano.webp"
+      ],
+      "miniatura": "img/tejidos/GG-012-pulsera-tejido-plano-480.webp",
+      "precio_base": 140000,
+      "pagina_catalogo": 8,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-013",
+      "tipo": "propio",
+      "nombre": "Pulsera dama",
+      "referencia": "GG-013",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-013-pulsera-dama.webp"
+      ],
+      "miniatura": "img/tejidos/GG-013-pulsera-dama-480.webp",
+      "precio_base": 95000,
+      "pagina_catalogo": 9,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-014",
+      "tipo": "propio",
+      "nombre": "Pulsera Diamantada y fusca",
+      "referencia": "GG-014",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-014-pulsera-diamantada-y-fusca.webp"
+      ],
+      "miniatura": "img/tejidos/GG-014-pulsera-diamantada-y-fusca-480.webp",
+      "precio_base": 165000,
+      "pagina_catalogo": 10,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-015",
+      "tipo": "propio",
+      "nombre": "Pulsera tejido plano",
+      "referencia": "GG-015",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-015-pulsera-tejido-plano.webp"
+      ],
+      "miniatura": "img/tejidos/GG-015-pulsera-tejido-plano-480.webp",
+      "precio_base": 70000,
+      "pagina_catalogo": 10,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-016",
+      "tipo": "propio",
+      "nombre": "Pulsera dama",
+      "referencia": "GG-016",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-016-pulsera-dama.webp"
+      ],
+      "miniatura": "img/tejidos/GG-016-pulsera-dama-480.webp",
+      "precio_base": 95000,
+      "pagina_catalogo": 11,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-017",
+      "tipo": "propio",
+      "nombre": "Pulsera San Benito",
+      "referencia": "GG-017",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-017-pulsera-san-benito.webp"
+      ],
+      "miniatura": "img/tejidos/GG-017-pulsera-san-benito-480.webp",
+      "precio_base": 90000,
+      "pagina_catalogo": 12,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-018",
+      "tipo": "propio",
+      "nombre": "Pulsera San Benito",
+      "referencia": "GG-018",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-018-pulsera-san-benito.webp"
+      ],
+      "miniatura": "img/tejidos/GG-018-pulsera-san-benito-480.webp",
+      "precio_base": 75000,
+      "pagina_catalogo": 12,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-019",
+      "tipo": "propio",
+      "nombre": "Pulsera corazón",
+      "referencia": "GG-019",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-019-pulsera-corazon.webp"
+      ],
+      "miniatura": "img/tejidos/GG-019-pulsera-corazon-480.webp",
+      "precio_base": 105000,
+      "pagina_catalogo": 13,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-020",
+      "tipo": "propio",
+      "nombre": "Pulsera Diamantada",
+      "referencia": "GG-020",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-020-pulsera-diamantada.webp"
+      ],
+      "miniatura": "img/tejidos/GG-020-pulsera-diamantada-480.webp",
+      "precio_base": 160000,
+      "pagina_catalogo": 14,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-021",
+      "tipo": "propio",
+      "nombre": "Anillo de un carril #3",
+      "referencia": "GG-021",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-021-anillo-de-un-carril-3.webp"
+      ],
+      "miniatura": "img/tejidos/GG-021-anillo-de-un-carril-3-480.webp",
+      "precio_base": 45000,
+      "pagina_catalogo": 14,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-022",
+      "tipo": "propio",
+      "nombre": "Pulsera sencilla",
+      "referencia": "GG-022",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-022-pulsera-sencilla.webp"
+      ],
+      "miniatura": "img/tejidos/GG-022-pulsera-sencilla-480.webp",
+      "precio_base": 40000,
+      "pagina_catalogo": 15,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-023",
+      "tipo": "propio",
+      "nombre": "Pulsera Guadalupe",
+      "referencia": "GG-023",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-023-pulsera-guadalupe.webp"
+      ],
+      "miniatura": "img/tejidos/GG-023-pulsera-guadalupe-480.webp",
+      "precio_base": 150000,
+      "pagina_catalogo": 16,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-024",
+      "tipo": "propio",
+      "nombre": "Pulsera nudos plana",
+      "referencia": "GG-024",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-024-pulsera-nudos-plana.webp"
+      ],
+      "miniatura": "img/tejidos/GG-024-pulsera-nudos-plana-480.webp",
+      "precio_base": 65000,
+      "pagina_catalogo": 16,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-025",
+      "tipo": "propio",
+      "nombre": "Pulsera H caballo",
+      "referencia": "GG-025",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-025-pulsera-h-caballo.webp"
+      ],
+      "miniatura": "img/tejidos/GG-025-pulsera-h-caballo-480.webp",
+      "precio_base": 255000,
+      "pagina_catalogo": 17,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-026",
+      "tipo": "propio",
+      "nombre": "Pulsera lila",
+      "referencia": "GG-026",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-026-pulsera-lila.webp"
+      ],
+      "miniatura": "img/tejidos/GG-026-pulsera-lila-480.webp",
+      "precio_base": 70000,
+      "pagina_catalogo": 18,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-027",
+      "tipo": "propio",
+      "nombre": "Anillo de 1 carril #3",
+      "referencia": "GG-027",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-027-anillo-de-1-carril-3.webp"
+      ],
+      "miniatura": "img/tejidos/GG-027-anillo-de-1-carril-3-480.webp",
+      "precio_base": 45000,
+      "pagina_catalogo": 18,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-028",
+      "tipo": "propio",
+      "nombre": "Pulsera Colombia",
+      "referencia": "GG-028",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-028-pulsera-colombia.webp"
+      ],
+      "miniatura": "img/tejidos/GG-028-pulsera-colombia-480.webp",
+      "precio_base": 155000,
+      "pagina_catalogo": 19,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-029",
+      "tipo": "propio",
+      "nombre": "Pulsera H caballero",
+      "referencia": "GG-029",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-029-pulsera-h-caballero.webp"
+      ],
+      "miniatura": "img/tejidos/GG-029-pulsera-h-caballero-480.webp",
+      "precio_base": 265000,
+      "pagina_catalogo": 20,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-030",
+      "tipo": "propio",
+      "nombre": "Anillo #3",
+      "referencia": "GG-030",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-030-anillo-3.webp"
+      ],
+      "miniatura": "img/tejidos/GG-030-anillo-3-480.webp",
+      "precio_base": 45000,
+      "pagina_catalogo": 20,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-031",
+      "tipo": "propio",
+      "nombre": "Pulsera Cruz",
+      "referencia": "GG-031",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-031-pulsera-cruz.webp"
+      ],
+      "miniatura": "img/tejidos/GG-031-pulsera-cruz-480.webp",
+      "precio_base": 55000,
+      "pagina_catalogo": 21,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-032",
+      "tipo": "propio",
+      "nombre": "Pulsera lisa y diamantada caballero",
+      "referencia": "GG-032",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-032-pulsera-lisa-y-diamantada-caballero.webp"
+      ],
+      "miniatura": "img/tejidos/GG-032-pulsera-lisa-y-diamantada-caballero-480.webp",
+      "precio_base": 190000,
+      "pagina_catalogo": 22,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-033",
+      "tipo": "propio",
+      "nombre": "Anillo #3",
+      "referencia": "GG-033",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-033-anillo-3.webp"
+      ],
+      "miniatura": "img/tejidos/GG-033-anillo-3-480.webp",
+      "precio_base": 45000,
+      "pagina_catalogo": 22,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-034",
+      "tipo": "propio",
+      "nombre": "Pulsera H Caballo lisa",
+      "referencia": "GG-034",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-034-pulsera-h-caballo-lisa.webp"
+      ],
+      "miniatura": "img/tejidos/GG-034-pulsera-h-caballo-lisa-480.webp",
+      "precio_base": 165000,
+      "pagina_catalogo": 23,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-035",
+      "tipo": "propio",
+      "nombre": "Anillo H caballo",
+      "referencia": "GG-035",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-035-anillo-h-caballo.webp"
+      ],
+      "miniatura": "img/tejidos/GG-035-anillo-h-caballo-480.webp",
+      "precio_base": 85000,
+      "pagina_catalogo": 24,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-036",
+      "tipo": "propio",
+      "nombre": "Pulsera San Benito",
+      "referencia": "GG-036",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-036-pulsera-san-benito.webp"
+      ],
+      "miniatura": "img/tejidos/GG-036-pulsera-san-benito-480.webp",
+      "precio_base": 70000,
+      "pagina_catalogo": 24,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-037",
+      "tipo": "propio",
+      "nombre": "Pulsera 7 nudos",
+      "referencia": "GG-037",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-037-pulsera-7-nudos.webp"
+      ],
+      "miniatura": "img/tejidos/GG-037-pulsera-7-nudos-480.webp",
+      "precio_base": 170000,
+      "pagina_catalogo": 25,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-038",
+      "tipo": "propio",
+      "nombre": "Pulsera equino",
+      "referencia": "GG-038",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-038-pulsera-equino.webp"
+      ],
+      "miniatura": "img/tejidos/GG-038-pulsera-equino-480.webp",
+      "precio_base": 255000,
+      "pagina_catalogo": 26,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-039",
+      "tipo": "propio",
+      "nombre": "Pulsera Cruz",
+      "referencia": "GG-039",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-039-pulsera-cruz.webp"
+      ],
+      "miniatura": "img/tejidos/GG-039-pulsera-cruz-480.webp",
+      "precio_base": 65000,
+      "pagina_catalogo": 26,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-040",
+      "tipo": "propio",
+      "nombre": "Pulsera dama",
+      "referencia": "GG-040",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-040-pulsera-dama.webp"
+      ],
+      "miniatura": "img/tejidos/GG-040-pulsera-dama-480.webp",
+      "precio_base": 135000,
+      "pagina_catalogo": 27,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-041",
+      "tipo": "propio",
+      "nombre": "Pulsera bolsa de dinero",
+      "referencia": "GG-041",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-041-pulsera-bolsa-de-dinero.webp"
+      ],
+      "miniatura": "img/tejidos/GG-041-pulsera-bolsa-de-dinero-480.webp",
+      "precio_base": 175000,
+      "pagina_catalogo": 28,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-042",
+      "tipo": "propio",
+      "nombre": "Pulsera herradura",
+      "referencia": "GG-042",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-042-pulsera-herradura.webp"
+      ],
+      "miniatura": "img/tejidos/GG-042-pulsera-herradura-480.webp",
+      "precio_base": 185000,
+      "pagina_catalogo": 28,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-043",
+      "tipo": "propio",
+      "nombre": "Pulsera corona rolex",
+      "referencia": "GG-043",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-043-pulsera-corona-rolex.webp"
+      ],
+      "miniatura": "img/tejidos/GG-043-pulsera-corona-rolex-480.webp",
+      "precio_base": 120000,
+      "pagina_catalogo": 29,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-044",
+      "tipo": "propio",
+      "nombre": "Pulsera sencilla",
+      "referencia": "GG-044",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-044-pulsera-sencilla.webp"
+      ],
+      "miniatura": "img/tejidos/GG-044-pulsera-sencilla-480.webp",
+      "precio_base": 70000,
+      "pagina_catalogo": 30,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-045",
+      "tipo": "propio",
+      "nombre": "Pulsera lisa y diamantada",
+      "referencia": "GG-045",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-045-pulsera-lisa-y-diamantada.webp"
+      ],
+      "miniatura": "img/tejidos/GG-045-pulsera-lisa-y-diamantada-480.webp",
+      "precio_base": 180000,
+      "pagina_catalogo": 30,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-046",
+      "tipo": "propio",
+      "nombre": "Pulsera diamantada #4",
+      "referencia": "GG-046",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-046-pulsera-diamantada-4.webp"
+      ],
+      "miniatura": "img/tejidos/GG-046-pulsera-diamantada-4-480.webp",
+      "precio_base": 65000,
+      "pagina_catalogo": 31,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-047",
+      "tipo": "propio",
+      "nombre": "Pulsera guadalupe",
+      "referencia": "GG-047",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-047-pulsera-guadalupe.webp"
+      ],
+      "miniatura": "img/tejidos/GG-047-pulsera-guadalupe-480.webp",
+      "precio_base": 150000,
+      "pagina_catalogo": 32,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-048",
+      "tipo": "propio",
+      "nombre": "Anillo moño #3 italiano",
+      "referencia": "GG-048",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-048-anillo-mono-3-italiano.webp"
+      ],
+      "miniatura": "img/tejidos/GG-048-anillo-mono-3-italiano-480.webp",
+      "precio_base": 70000,
+      "pagina_catalogo": 32,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-049",
+      "tipo": "propio",
+      "nombre": "Anillo equino",
+      "referencia": "GG-049",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-049-anillo-equino.webp"
+      ],
+      "miniatura": "img/tejidos/GG-049-anillo-equino-480.webp",
+      "precio_base": 110000,
+      "pagina_catalogo": 33,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-050",
+      "tipo": "propio",
+      "nombre": "Pulsera sencilla",
+      "referencia": "GG-050",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-050-pulsera-sencilla.webp"
+      ],
+      "miniatura": "img/tejidos/GG-050-pulsera-sencilla-480.webp",
+      "precio_base": 180000,
+      "pagina_catalogo": 34,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-051",
+      "tipo": "propio",
+      "nombre": "Pulsera sencilla",
+      "referencia": "GG-051",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-051-pulsera-sencilla.webp"
+      ],
+      "miniatura": "img/tejidos/GG-051-pulsera-sencilla-480.webp",
+      "precio_base": 135000,
+      "pagina_catalogo": 34,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-052",
+      "tipo": "propio",
+      "nombre": "Pulsera San Miguel Arcángel",
+      "referencia": "GG-052",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-052-pulsera-san-miguel-arcangel.webp"
+      ],
+      "miniatura": "img/tejidos/GG-052-pulsera-san-miguel-arcangel-480.webp",
+      "precio_base": 410000,
+      "pagina_catalogo": 35,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-053",
+      "tipo": "propio",
+      "nombre": "Pulsera Colombia",
+      "referencia": "GG-053",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-053-pulsera-colombia.webp"
+      ],
+      "miniatura": "img/tejidos/GG-053-pulsera-colombia-480.webp",
+      "precio_base": 70000,
+      "pagina_catalogo": 36,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-054",
+      "tipo": "propio",
+      "nombre": "Pulsera Colombia",
+      "referencia": "GG-054",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-054-pulsera-colombia.webp"
+      ],
+      "miniatura": "img/tejidos/GG-054-pulsera-colombia-480.webp",
+      "precio_base": 50000,
+      "pagina_catalogo": 36,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-055",
+      "tipo": "propio",
+      "nombre": "Pulsera Colombia",
+      "referencia": "GG-055",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-055-pulsera-colombia.webp"
+      ],
+      "miniatura": "img/tejidos/GG-055-pulsera-colombia-480.webp",
+      "precio_base": 65000,
+      "pagina_catalogo": 37,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-056",
+      "tipo": "propio",
+      "nombre": "Pulsera dama",
+      "referencia": "GG-056",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-056-pulsera-dama.webp"
+      ],
+      "miniatura": "img/tejidos/GG-056-pulsera-dama-480.webp",
+      "precio_base": 95000,
+      "pagina_catalogo": 38,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-057",
+      "tipo": "propio",
+      "nombre": "Pulsera dama",
+      "referencia": "GG-057",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-057-pulsera-dama.webp"
+      ],
+      "miniatura": "img/tejidos/GG-057-pulsera-dama-480.webp",
+      "precio_base": 110000,
+      "pagina_catalogo": 38,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-058",
+      "tipo": "propio",
+      "nombre": "Pulsera Caballero",
+      "referencia": "GG-058",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-058-pulsera-caballero.webp"
+      ],
+      "miniatura": "img/tejidos/GG-058-pulsera-caballero-480.webp",
+      "precio_base": 165000,
+      "pagina_catalogo": 39,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-059",
+      "tipo": "propio",
+      "nombre": "Pulsera escapulario",
+      "referencia": "GG-059",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-059-pulsera-escapulario.webp"
+      ],
+      "miniatura": "img/tejidos/GG-059-pulsera-escapulario-480.webp",
+      "precio_base": 65000,
+      "pagina_catalogo": 40,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-060",
+      "tipo": "propio",
+      "nombre": "Pulsera escapulario",
+      "referencia": "GG-060",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-060-pulsera-escapulario.webp"
+      ],
+      "miniatura": "img/tejidos/GG-060-pulsera-escapulario-480.webp",
+      "precio_base": 90000,
+      "pagina_catalogo": 40,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-061",
+      "tipo": "propio",
+      "nombre": "Anillo equino",
+      "referencia": "GG-061",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-061-anillo-equino.webp"
+      ],
+      "miniatura": "img/tejidos/GG-061-anillo-equino-480.webp",
+      "precio_base": 110000,
+      "pagina_catalogo": 41,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-062",
+      "tipo": "propio",
+      "nombre": "Pulsera sencilla",
+      "referencia": "GG-062",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-062-pulsera-sencilla.webp"
+      ],
+      "miniatura": "img/tejidos/GG-062-pulsera-sencilla-480.webp",
+      "precio_base": 230000,
+      "pagina_catalogo": 42,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-063",
+      "tipo": "propio",
+      "nombre": "Anillo San Benito",
+      "referencia": "GG-063",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-063-anillo-san-benito.webp"
+      ],
+      "miniatura": "img/tejidos/GG-063-anillo-san-benito-480.webp",
+      "precio_base": 70000,
+      "pagina_catalogo": 42,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-064",
+      "tipo": "propio",
+      "nombre": "Pulsera Colombia",
+      "referencia": "GG-064",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-064-pulsera-colombia.webp"
+      ],
+      "miniatura": "img/tejidos/GG-064-pulsera-colombia-480.webp",
+      "precio_base": 55000,
+      "pagina_catalogo": 43,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-065",
+      "tipo": "propio",
+      "nombre": "Anillo moño",
+      "referencia": "GG-065",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-065-anillo-mono.webp"
+      ],
+      "miniatura": "img/tejidos/GG-065-anillo-mono-480.webp",
+      "precio_base": 55000,
+      "pagina_catalogo": 44,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-066",
+      "tipo": "propio",
+      "nombre": "Pulsera 3 carriles",
+      "referencia": "GG-066",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-066-pulsera-3-carriles.webp"
+      ],
+      "miniatura": "img/tejidos/GG-066-pulsera-3-carriles-480.webp",
+      "precio_base": 270000,
+      "pagina_catalogo": 44,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-067",
+      "tipo": "propio",
+      "nombre": "Pulsera trébol negro",
+      "referencia": "GG-067",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-067-pulsera-trebol-negro.webp"
+      ],
+      "miniatura": "img/tejidos/GG-067-pulsera-trebol-negro-480.webp",
+      "precio_base": 155000,
+      "pagina_catalogo": 45,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-068",
+      "tipo": "propio",
+      "nombre": "Pulsera bebé roja",
+      "referencia": "GG-068",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-068-pulsera-bebe-roja.webp"
+      ],
+      "miniatura": "img/tejidos/GG-068-pulsera-bebe-roja-480.webp",
+      "precio_base": 65000,
+      "pagina_catalogo": 46,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-069",
+      "tipo": "propio",
+      "nombre": "Pulsera bebé lila",
+      "referencia": "GG-069",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-069-pulsera-bebe-lila.webp"
+      ],
+      "miniatura": "img/tejidos/GG-069-pulsera-bebe-lila-480.webp",
+      "precio_base": 65000,
+      "pagina_catalogo": 46,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-070",
+      "tipo": "propio",
+      "nombre": "Pulsera bebé",
+      "referencia": "GG-070",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-070-pulsera-bebe.webp"
+      ],
+      "miniatura": "img/tejidos/GG-070-pulsera-bebe-480.webp",
+      "precio_base": 95000,
+      "pagina_catalogo": 47,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-071",
+      "tipo": "propio",
+      "nombre": "Pulsera trebol azul",
+      "referencia": "GG-071",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-071-pulsera-trebol-azul.webp"
+      ],
+      "miniatura": "img/tejidos/GG-071-pulsera-trebol-azul-480.webp",
+      "precio_base": 100000,
+      "pagina_catalogo": 48,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-072",
+      "tipo": "propio",
+      "nombre": "Pulsera trebol roja",
+      "referencia": "GG-072",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-072-pulsera-trebol-roja.webp"
+      ],
+      "miniatura": "img/tejidos/GG-072-pulsera-trebol-roja-480.webp",
+      "precio_base": 85000,
+      "pagina_catalogo": 48,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-073",
+      "tipo": "propio",
+      "nombre": "Pulsera Guadalupe",
+      "referencia": "GG-073",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-073-pulsera-guadalupe.webp"
+      ],
+      "miniatura": "img/tejidos/GG-073-pulsera-guadalupe-480.webp",
+      "precio_base": 150000,
+      "pagina_catalogo": 49,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-074",
+      "tipo": "propio",
+      "nombre": "Pulsera trebol azul",
+      "referencia": "GG-074",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-074-pulsera-trebol-azul.webp"
+      ],
+      "miniatura": "img/tejidos/GG-074-pulsera-trebol-azul-480.webp",
+      "precio_base": 130000,
+      "pagina_catalogo": 50,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-075",
+      "tipo": "propio",
+      "nombre": "Pulsera trebol roja",
+      "referencia": "GG-075",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-075-pulsera-trebol-roja.webp"
+      ],
+      "miniatura": "img/tejidos/GG-075-pulsera-trebol-roja-480.webp",
+      "precio_base": 110000,
+      "pagina_catalogo": 50,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-076",
+      "tipo": "propio",
+      "nombre": "Pulsera indio",
+      "referencia": "GG-076",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-076-pulsera-indio.webp"
+      ],
+      "miniatura": "img/tejidos/GG-076-pulsera-indio-480.webp",
+      "precio_base": 155000,
+      "pagina_catalogo": 51,
+      "foto_compartida": true
+    },
+    {
+      "id": "GG-077",
+      "tipo": "propio",
+      "nombre": "Pulsera San benito",
+      "referencia": "GG-077",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-076-pulsera-indio.webp"
+      ],
+      "miniatura": "img/tejidos/GG-076-pulsera-indio-480.webp",
+      "precio_base": 70000,
+      "pagina_catalogo": 51,
+      "foto_compartida": true
+    },
+    {
+      "id": "GG-078",
+      "tipo": "propio",
+      "nombre": "Anillo negro #3",
+      "referencia": "GG-078",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-078-anillo-negro-3.webp"
+      ],
+      "miniatura": "img/tejidos/GG-078-anillo-negro-3-480.webp",
+      "precio_base": 40000,
+      "pagina_catalogo": 52,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-079",
+      "tipo": "propio",
+      "nombre": "Anillo rosa #3",
+      "referencia": "GG-079",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-079-anillo-rosa-3.webp"
+      ],
+      "miniatura": "img/tejidos/GG-079-anillo-rosa-3-480.webp",
+      "precio_base": 40000,
+      "pagina_catalogo": 52,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-080",
+      "tipo": "propio",
+      "nombre": "Pulsera dolar",
+      "referencia": "GG-080",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-080-pulsera-dolar.webp"
+      ],
+      "miniatura": "img/tejidos/GG-080-pulsera-dolar-480.webp",
+      "precio_base": 245000,
+      "pagina_catalogo": 53,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-081",
+      "tipo": "propio",
+      "nombre": "Anillo negro #3",
+      "referencia": "GG-081",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-081-anillo-negro-3.webp"
+      ],
+      "miniatura": "img/tejidos/GG-081-anillo-negro-3-480.webp",
+      "precio_base": 85000,
+      "pagina_catalogo": 54,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-082",
+      "tipo": "propio",
+      "nombre": "Anillo lila #3",
+      "referencia": "GG-082",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-082-anillo-lila-3.webp"
+      ],
+      "miniatura": "img/tejidos/GG-082-anillo-lila-3-480.webp",
+      "precio_base": 55000,
+      "pagina_catalogo": 54,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-083",
+      "tipo": "propio",
+      "nombre": "Set pareja",
+      "referencia": "GG-083",
+      "categoria": "Sets",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-083-set-pareja.webp"
+      ],
+      "miniatura": "img/tejidos/GG-083-set-pareja-480.webp",
+      "precio_base": 90000,
+      "pagina_catalogo": 55,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-084",
+      "tipo": "propio",
+      "nombre": "Pulsera guadalupe",
+      "referencia": "GG-084",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-084-pulsera-guadalupe.webp"
+      ],
+      "miniatura": "img/tejidos/GG-084-pulsera-guadalupe-480.webp",
+      "precio_base": 75000,
+      "pagina_catalogo": 56,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-085",
+      "tipo": "propio",
+      "nombre": "Anillo #3",
+      "referencia": "GG-085",
+      "categoria": "Anillos",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-085-anillo-3.webp"
+      ],
+      "miniatura": "img/tejidos/GG-085-anillo-3-480.webp",
+      "precio_base": 40000,
+      "pagina_catalogo": 56,
+      "foto_compartida": false
+    },
+    {
+      "id": "GG-086",
+      "tipo": "propio",
+      "nombre": "Pulsera ojo turco rosa",
+      "referencia": "GG-086",
+      "categoria": "Pulseras",
+      "descripcion": "",
+      "imagenes": [
+        "img/tejidos/GG-086-pulsera-ojo-turco-rosa.webp"
+      ],
+      "miniatura": "img/tejidos/GG-086-pulsera-ojo-turco-rosa-480.webp",
+      "precio_base": 31000,
+      "pagina_catalogo": 57,
+      "foto_compartida": false
+    }
+  ]
+}

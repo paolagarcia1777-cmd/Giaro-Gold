@@ -1,0 +1,61 @@
+{
+  "_ayuda": [
+    "Este archivo NO se borra al volver a extraer datos. Úsalo para corregir o completar productos.",
+    "destacados: ids que aparecen primero en su colección.",
+    "ocultar: ids que no deben aparecer en el sitio.",
+    "productos: cambios por id. Campos permitidos: nombre, descripcion, categoria, disponible, imagenes, miniatura, precio_base (solo tejidos). Las fotos nuevas van en public/img/fotos/ (esa carpeta no se borra al volver a extraer el catálogo).",
+    "mostrar_sin_precio: si es true, los productos del mayorista sin precio se muestran como 'Precio a consultar'.",
+    "portada.carrusel: las joyas que se deslizan al comienzo del inicio, en ese orden. Si la lista está vacía, se usan las primeras joyas hechas a mano disponibles.",
+    "portada.categorias: qué joya se muestra en el cuadro de cada categoría (\"Colección · Categoría\": id). Las que no estén aquí usan una joya destacada.",
+    "portada.categorias_joyas: qué categorías de Joyas aparecen en 'Nuestras categorías' del inicio, en ese orden (por ejemplo Cadenas Dama, Aretes, Dijes, Cadenas Caballero, Balinería…).",
+    "encuadre: para corregir a mano cómo se recorta la foto de una joya hecha a mano. x / y = dónde está la joya (0 = izquierda/arriba, 0.5 = centro, 1 = derecha/abajo); zoom = cuánto acercar (1 = nada, 1.5 = bastante). Las demás fotos se centran solas en la joya.",
+    "arma_tu_pulsera.ocultar_paginas: páginas del catálogo PDF que NO se muestran en la página Arma tu pulsera (por número de página)."
+  ],
+  "destacados": [
+    "GG-001",
+    "EN-5121126",
+    "GG-019",
+    "EN-5161118",
+    "GG-047",
+    "EN-236008",
+    "GG-035"
+  ],
+  "ocultar": ["GG-002", "GG-003", "GG-009", "GG-017"],
+  "mostrar_sin_precio": false,
+  "productos": {
+    "GG-074": {
+      "nombre": "Pulsera corazón vacío",
+      "imagenes": ["img/fotos/GG-074-pulsera-corazon-vacio.jpg"],
+      "miniatura": "img/fotos/GG-074-pulsera-corazon-vacio.jpg"
+    },
+    "GG-076": {
+      "imagenes": ["img/fotos/GG-076-pulsera-indio.jpg"],
+      "miniatura": "img/fotos/GG-076-pulsera-indio.jpg"
+    },
+    "GG-077": {
+      "imagenes": ["img/fotos/GG-077-pulsera-san-benito.jpg"],
+      "miniatura": "img/fotos/GG-077-pulsera-san-benito.jpg"
+    }
+  },
+  "encuadre": {
+    "GG-007": { "x": 0.5, "y": 0.5, "zoom": 1 },
+    "GG-060": { "x": 0.46, "y": 0.45, "zoom": 1 },
+    "GG-064": { "x": 0.5, "y": 0.6, "zoom": 1 },
+    "GG-074": { "x": 0.5, "y": 0.61, "zoom": 1 },
+    "GG-076": { "x": 0.5, "y": 0.5, "zoom": 1 },
+    "GG-077": { "x": 0.5, "y": 0.5, "zoom": 1 }
+  },
+  "portada": {
+    "carrusel": ["GG-012", "GG-035", "GG-005", "GG-048", "GG-038", "GG-081", "GG-032", "GG-083", "GG-074", "GG-063", "GG-047", "GG-062"],
+    "categorias": {
+      "Tejidos · Pulseras": "GG-058",
+      "Joyas · Cadenas Dama": "EN-9481086",
+      "Joyas · Aretes": "EN-110203",
+      "Joyas · Dijes": "EN-37905004"
+    },
+    "categorias_joyas": ["Cadenas Dama", "Aretes", "Dijes"]
+  },
+  "arma_tu_pulsera": {
+    "ocultar_paginas": [63]
+  }
+}
