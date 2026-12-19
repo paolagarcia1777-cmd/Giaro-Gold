@@ -165,9 +165,10 @@
     "EN-19172012": { "x": 0.5, "y": 0.5, "zoom": 1 }
   },
   "portada": {
-    "carrusel": ["GG-012", "GG-035", "GG-005", "GG-048", "GG-038", "GG-081", "GG-032", "GG-083", "GG-074", "GG-063", "GG-047", "GG-062"],
+    "carrusel": ["GG-005", "GG-038", "GG-012", "GG-047", "GG-032", "GG-062"],
     "categorias": {
       "Tejidos · Pulseras": "GG-058",
+      "Tejidos · Anillos": "GG-030",
       "Joyas · Cadenas Dama": "EN-9481086",
       "Joyas · Aretes": "EN-110203",
       "Joyas · Dijes": "EN-37905004"

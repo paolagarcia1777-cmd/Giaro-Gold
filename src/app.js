@@ -571,7 +571,7 @@
       reloj = setInterval(() => {
         if (document.hidden || encima) return;
         mover(1);
-      }, 4500);
+      }, 7000);
       ["pointerdown", "touchstart", "keydown", "focusin"].forEach((ev) => pista.addEventListener(ev, detener, { passive: true }));
       pista.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) detener(); }, { passive: true });
       raiz.addEventListener("mouseenter", () => { encima = true; });

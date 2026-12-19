@@ -208,7 +208,7 @@ const navEscritorio = (activo) => `<ul class="contenedor nav__lista">
 </ul>`;
 const menuMovil = (activo) => `<ul class="menu-movil">
   <li><a href="/"${actual("/", activo)}>Inicio</a></li>
-  ${["propio", "encargo"].map((tipo) => `<li><details${COL[tipo].ruta === activo ? " open" : ""}>
+  ${["propio", "encargo"].map((tipo) => `<li><details name="menu-movil"${COL[tipo].ruta === activo ? " open" : ""}>
     <summary>${COL[tipo].nombre}${IC.abajo}</summary>
     <div class="menu-movil__sub">
       <a href="${COL[tipo].ruta}">Ver todo</a>
@@ -294,11 +294,6 @@ ${extraHead}
 <nav class="cajon cajon--izq" id="cajon-menu" aria-label="Menú" aria-hidden="true">
   <div class="cajon__cabeza">${logo("logo--fila")}<button class="icono-btn" data-cerrar aria-label="Cerrar menú">${IC.cerrar}</button></div>
   <div class="cajon__cuerpo">${menuMovil(activo)}</div>
-  <div class="cajon__pie">
-    <a class="btn btn--oscuro btn--bloque" href="${enlaceWA(`Hola ${N.marca}, vengo de la página web.`)}" target="_blank" rel="noopener">${IC.wa}Escríbenos</a>
-    ${N.instagram ? `<a class="enlace-suave" href="${esc(N.instagram)}" target="_blank" rel="noopener">${IC.ig}${esc(N.instagram_usuario || "Instagram")}</a>` : ""}
-    ${N.tiktok ? `<a class="enlace-suave" href="${esc(N.tiktok)}" target="_blank" rel="noopener">${IC.tt}${esc(N.tiktok_usuario || "TikTok")}</a>` : ""}
-  </div>
 </nav>
 
 <main id="principal">
@@ -400,8 +395,8 @@ for (let i = 0; i < Math.max(CATEGORIAS.propio.length, catsJoyasInicio.length); 
   if (CATEGORIAS.propio[i]) catsInicio.push(CATEGORIAS.propio[i]);
   if (catsJoyasInicio[i]) catsInicio.push(catsJoyasInicio[i]);
 }
-const TAM_CARRUSEL = "(min-width: 1000px) 25vw, (min-width: 640px) 38vw, 62vw";
-const TAM_CATS = "(min-width: 1000px) 18vw, (min-width: 640px) 24vw, 40vw";
+const TAM_CARRUSEL = "(min-width: 1000px) 280px, (min-width: 640px) 38vw, 62vw";
+const TAM_CATS = "(min-width: 900px) 180px, 31vw";
 escribir("/", layout({
   titulo: "Inicio",
   ruta: "/",
@@ -416,6 +411,7 @@ escribir("/", layout({
   contenido: `
 <section class="carrusel" aria-roledescription="carrusel" aria-label="Joyas hechas a mano" data-carrusel data-carrusel-auto>
   <h1 class="oculto">${esc(N.marca)} · Joyas en oro laminado 18k tejidas a mano</h1>
+  <div class="carrusel__marco">
   <div class="carrusel__pista" data-carrusel-pista tabindex="0" aria-label="Desliza para ver más joyas">${joyasCarrusel.map((p, i) => `
     <a class="carrusel__item" href="/producto/${p.slug}/" aria-label="${esc(p.nombre)}">
       <img src="/${esc(p.miniatura)}" srcset="/${esc(p.miniatura)} 600w, /${esc(p.imagenes[0])} 1000w" sizes="${TAM_CARRUSEL}" alt="${esc(p.nombre)}" width="600" height="750"${i < 4 ? (i ? "" : ' fetchpriority="high"') : ' loading="lazy"'} decoding="async">
@@ -423,37 +419,31 @@ escribir("/", layout({
   </div>
   <button type="button" class="carrusel__flecha carrusel__flecha--ant" data-carrusel-ant aria-label="Joyas anteriores">${IC.izq}</button>
   <button type="button" class="carrusel__flecha carrusel__flecha--sig" data-carrusel-sig aria-label="Más joyas">${IC.der}</button>
-  <div class="carrusel__barra" aria-hidden="true"><span data-carrusel-progreso></span></div>
+  </div>
 </section>
 
-<section class="seccion seccion--menos-abajo" aria-labelledby="t-categorias">
+<section class="seccion seccion--inicio" aria-labelledby="t-categorias">
   <div class="contenedor">
     <h2 class="titulo-lineas titulo-lineas--izq" id="t-categorias">Nuestras categorías</h2>
-  </div>
-  <div class="cats-carrusel" aria-roledescription="carrusel" aria-label="Nuestras categorías" data-carrusel>
-    <div class="cats-carrusel__pista" data-carrusel-pista tabindex="0" aria-label="Desliza para ver más categorías">${catsInicio.map((c) => `
+    <div class="cats-grilla">${catsInicio.map((c) => `
       <a class="cat-tarjeta" href="${c.ruta}">
         <span class="cat-tarjeta__img"><img src="/${esc(c.foto)}" sizes="${TAM_CATS}" alt="" loading="lazy" decoding="async" width="600" height="750"></span>
         <span class="cat-tarjeta__nombre">${esc(c.nombre)}</span>
       </a>`).join("")}
     </div>
-    <button type="button" class="carrusel__flecha carrusel__flecha--ant cats-carrusel__flecha" data-carrusel-ant aria-label="Categorías anteriores">${IC.izq}</button>
-    <button type="button" class="carrusel__flecha carrusel__flecha--sig cats-carrusel__flecha" data-carrusel-sig aria-label="Más categorías">${IC.der}</button>
-  </div>
-  <div class="contenedor">
     <p class="cat-inicio__enlaces"><a class="enlace-flecha" href="${COL.propio.ruta}">Ver tejidos ${IC.flecha}</a>${catsJoyasInicio.length ? `<a class="enlace-flecha" href="${COL.encargo.ruta}">Ver joyas ${IC.flecha}</a>` : ""}</p>
   </div>
 </section>
 
 <section class="seccion seccion--pegada">
-  <div class="contenedor banda">
+  <div class="contenedor"><div class="banda banda--crema">
     <span class="kicker kicker--centro">Personaliza</span>
     <h2>Arma tu pulsera</h2>
     <p>Elige los balines, los herrajes y el color de hilo que prefieras. Te la tejemos a tu medida.</p>
     <div class="banda__acciones">
       <a class="btn btn--oscuro" href="/arma-tu-pulsera/">Ver opciones</a>
     </div>
-  </div>
+  </div></div>
 </section>`,
 }));
 
