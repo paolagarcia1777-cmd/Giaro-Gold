@@ -483,17 +483,68 @@
     const ant = $("[data-carrusel-ant]", raiz);
     const sig = $("[data-carrusel-sig]", raiz);
     const progreso = $("[data-carrusel-progreso]", raiz);
-    const paso = () => {
-      const item = pista.firstElementChild;
-      return item ? item.getBoundingClientRect().width + (parseFloat(getComputedStyle(pista).columnGap) || 0) : pista.clientWidth;
+
+    // Carrusel infinito: las fotos se repiten antes y después (copias ocultas para lectores de
+    // pantalla). Cuando el carrusel se detiene sobre una copia, salta sin que se note a la misma
+    // foto del grupo del centro. Así, después de la última foto sigue la primera, sin fin.
+    const originales = [...pista.children];
+    const n = originales.length;
+    const infinito = n > 1;
+    if (infinito) {
+      const copiar = (el) => {
+        const c = el.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        c.tabIndex = -1;
+        c.querySelectorAll("img").forEach((img) => { img.alt = ""; });
+        return c;
+      };
+      pista.prepend(...originales.map(copiar));
+      pista.append(...originales.map(copiar));
+    }
+    const paso = () => originales[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(pista).columnGap) || 0);
+    const vuelta = () => paso() * n; // ancho de un grupo completo de fotos
+    let ocupado = false; // dedo o mouse encima: no se salta mientras se arrastra
+    const normalizar = () => {
+      if (!infinito || ocupado) return;
+      const W = vuelta();
+      const x = pista.scrollLeft;
+      if (x < W - 1 || x > 2 * W - 1) pista.scrollLeft = ((((x - W) % W) + W) % W) + W;
     };
-    const alFinal = () => pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 4;
     const actualizar = () => {
-      progreso.style.width = `${Math.min(100, ((pista.scrollLeft + pista.clientWidth) / pista.scrollWidth) * 100)}%`;
-      ant.disabled = pista.scrollLeft <= 4;
-      sig.disabled = alFinal();
+      const i = ((Math.round(pista.scrollLeft / paso()) % n) + n) % n;
+      progreso.style.width = `${((i + 1) / n) * 100}%`;
     };
     const mover = (dir) => pista.scrollBy({ left: dir * paso(), behavior: "smooth" });
+
+    // Saltar solo cuando el carrusel quedó quieto (así no se corta el deslizamiento).
+    let reposo = null;
+    const alReposar = () => { clearTimeout(reposo); reposo = setTimeout(normalizar, 160); };
+    pista.addEventListener("scroll", () => { actualizar(); alReposar(); }, { passive: true });
+    if ("onscrollend" in window) pista.addEventListener("scrollend", () => { clearTimeout(reposo); normalizar(); });
+
+    // Un deslizamiento nunca abre la joya, aunque la foto apenas se haya movido.
+    let ignorarClic = false;
+    pista.addEventListener("click", (e) => {
+      if (ignorarClic) { e.preventDefault(); e.stopPropagation(); ignorarClic = false; }
+    }, true);
+    let toque = null;
+    pista.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      toque = { x: t.clientX, y: t.clientY };
+      ocupado = true;
+    }, { passive: true });
+    const finToque = (e) => {
+      ocupado = false;
+      const t = e.changedTouches[0];
+      if (toque && t && (Math.abs(t.clientX - toque.x) > 10 || Math.abs(t.clientY - toque.y) > 10)) {
+        ignorarClic = true;
+        setTimeout(() => { ignorarClic = false; }, 500);
+      }
+      toque = null;
+      alReposar();
+    };
+    pista.addEventListener("touchend", finToque, { passive: true });
+    pista.addEventListener("touchcancel", finToque, { passive: true });
 
     // Avance automático suave; se detiene en cuanto la persona toca, desliza o usa las flechas.
     let reloj = null;
@@ -502,21 +553,66 @@
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       reloj = setInterval(() => {
         if (document.hidden || encima) return;
-        if (alFinal()) pista.scrollTo({ left: 0, behavior: "smooth" });
-        else mover(1);
+        mover(1);
       }, 4500);
       ["pointerdown", "touchstart", "keydown", "focusin"].forEach((ev) => pista.addEventListener(ev, detener, { passive: true }));
       pista.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) detener(); }, { passive: true });
       raiz.addEventListener("mouseenter", () => { encima = true; });
       raiz.addEventListener("mouseleave", () => { encima = false; });
     }
+
+    // Computador: arrastrar con el mouse; al soltar se acomoda en la foto siguiente o anterior.
+    let arrastre = null;
+    pista.addEventListener("dragstart", (e) => e.preventDefault());
+    pista.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      arrastre = { x: e.clientX, izq: pista.scrollLeft, movio: false };
+    });
+    addEventListener("pointermove", (e) => {
+      if (!arrastre) return;
+      const dx = e.clientX - arrastre.x;
+      if (!arrastre.movio) {
+        if (Math.abs(dx) < 6) return;
+        arrastre.movio = true;
+        ocupado = true;
+        pista.classList.add("arrastrando");
+        detener();
+      }
+      pista.scrollLeft = arrastre.izq - dx;
+    });
+    const soltar = (e) => {
+      if (!arrastre) return;
+      const { x, movio } = arrastre;
+      arrastre = null;
+      if (!movio) return;
+      ocupado = false;
+      pista.classList.remove("arrastrando");
+      ignorarClic = true;
+      setTimeout(() => { ignorarClic = false; }, 300);
+      const dx = e.clientX - x;
+      const p = paso();
+      const i = dx < -30 ? Math.ceil(pista.scrollLeft / p) : dx > 30 ? Math.floor(pista.scrollLeft / p) : Math.round(pista.scrollLeft / p);
+      pista.scrollTo({ left: i * p, behavior: "smooth" });
+    };
+    addEventListener("pointerup", soltar);
+    addEventListener("pointercancel", soltar);
+
+    // Posición inicial: la primera foto del grupo del centro (o donde estaba al volver de una joya).
+    if (infinito) pista.scrollLeft = vuelta();
     datosLugar.carrusel = () => Math.round(pista.scrollLeft);
     pista.addEventListener("scroll", guardarLugarLuego, { passive: true });
-    if (lugarGuardado && lugarGuardado.carrusel) { pista.scrollLeft = lugarGuardado.carrusel; detener(); }
+    if (lugarGuardado && lugarGuardado.carrusel) { pista.scrollLeft = lugarGuardado.carrusel; normalizar(); detener(); }
     ant.addEventListener("click", () => { detener(); mover(-1); });
     sig.addEventListener("click", () => { detener(); mover(1); });
-    pista.addEventListener("scroll", actualizar, { passive: true });
-    addEventListener("resize", actualizar);
+    // Al cambiar el tamaño de la ventana se mantiene la misma foto al comienzo.
+    let pasoActual = paso();
+    addEventListener("resize", () => {
+      const i = Math.round(pista.scrollLeft / pasoActual);
+      pasoActual = paso();
+      pista.scrollLeft = i * pasoActual;
+      normalizar();
+      actualizar();
+    });
     actualizar();
   }
 

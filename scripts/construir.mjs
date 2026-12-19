@@ -420,7 +420,7 @@ escribir("/", layout({
       <img src="/${esc(p.miniatura)}" srcset="/${esc(p.miniatura)} 600w, /${esc(p.imagenes[0])} 1000w" sizes="${TAM_CARRUSEL}" alt="${esc(p.nombre)}" width="600" height="750"${i < 4 ? (i ? "" : ' fetchpriority="high"') : ' loading="lazy"'} decoding="async">
     </a>`).join("")}
   </div>
-  <button type="button" class="carrusel__flecha carrusel__flecha--ant" data-carrusel-ant aria-label="Joyas anteriores" disabled>${IC.izq}</button>
+  <button type="button" class="carrusel__flecha carrusel__flecha--ant" data-carrusel-ant aria-label="Joyas anteriores">${IC.izq}</button>
   <button type="button" class="carrusel__flecha carrusel__flecha--sig" data-carrusel-sig aria-label="Más joyas">${IC.der}</button>
   <div class="carrusel__barra" aria-hidden="true"><span data-carrusel-progreso></span></div>
 </section>
