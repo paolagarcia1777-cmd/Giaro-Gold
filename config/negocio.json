@@ -12,6 +12,6 @@
   "otras_ciudades": ["Acacías", "Bogotá", "Cumaral", "Fuente de Oro", "Puerto Gaitán", "Puerto López", "San Martín", "Vista Hermosa"],
   "mensaje_otras_ciudades": "Coordinamos tu envío por WhatsApp",
   "entrega_inmediata": "Entrega inmediata",
-  "entrega_encargo_dias": "[X días]",
+  "entrega_encargo_dias": "5 días",
   "tiempo_envio": "El envío demora entre 2 y 3 días hábiles."
 }
