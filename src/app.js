@@ -652,22 +652,41 @@
     const form = $("[data-arma]");
     if (!form) return;
     const error = $("[data-arma-error]", form);
-    const CAMPOS = [["arma-talla", "Talla"], ["arma-hilo", "Hilo"], ["arma-balines", "Balines"], ["arma-herraje", "Herraje o dije"], ["arma-notas", "Detalles"]];
+    const CAMPOS = [["arma-talla", "Talla"], ["arma-hilo", "Hilo"], ["arma-balines", "Balines"], ["arma-neoprenos", "Neoprenos"], ["arma-herraje", "Herraje"], ["arma-notas", "Detalles"]];
     const fila = (id) => $(`[data-arma-fila="${id}"]`, form);
-    const valorDe = (id) => (id === "arma-ciudad" ? ciudadGuardada() : form.elements[id].value.trim().replace(/\s+/g, " "));
+    // Lo marcado en una lista, por grupos: "Chino 1.0 mm negro y rojo · Chino 1.5 mm negro"
+    const enLista = (v) => (v.length > 1 ? `${v.slice(0, -1).join(", ")} y ${v[v.length - 1]}` : v[0]);
+    const marcado = (f, conPrecio) => $$("[data-arma-grupo]", f).map((g) => {
+      const v = $$("input:checked", g).map((i) => i.value + (conPrecio && i.dataset.precio ? ` (${i.dataset.precio})` : ""));
+      return v.length ? `${g.dataset.armaGrupo} ${enLista(v)}`.trim() : "";
+    }).filter(Boolean).join(" · ");
+    const valorDe = (id, conPrecio) => {
+      if (id === "arma-ciudad") return ciudadGuardada();
+      const f = fila(id);
+      if (!f) return "";
+      return $("[data-arma-grupo]", f) ? marcado(f, conPrecio) : form.elements[id].value.trim();
+    };
     // Cada fila muestra a la derecha lo que se eligió, para verlo sin tener que desplegarla.
     const pintarFilas = () => $$("[data-arma-fila]", form).forEach((f) => {
-      const v = valorDe(f.dataset.armaFila);
+      const v = valorDe(f.dataset.armaFila).replace(/\s+/g, " ");
       const texto = $(".arma-fila__valor", f);
       texto.textContent = v || texto.dataset.vacio;
       f.classList.toggle("llena", !!v);
+      // Un punto en la pestaña recuerda que ahí hay algo marcado.
+      const grupos = $$("[data-arma-grupo]", f);
+      $$("[data-arma-pestana]", f).forEach((b, i) => b.classList.toggle("marcada", !!$("input:checked", grupos[i])));
     });
+    $$("[data-arma-pestana]", form).forEach((b) => b.addEventListener("click", () => {
+      const f = b.closest("[data-arma-fila]");
+      $$("[data-arma-pestana]", f).forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      $$("[data-arma-grupo]", f).forEach((g, i) => { g.hidden = i !== Number(b.dataset.armaPestana); });
+    }));
     $$("[data-arma-fila]", form).forEach((f) => {
       // Navegadores sin <details name>: igual se deja una sola fila abierta.
       f.addEventListener("toggle", () => { if (f.open) $$("[data-arma-fila][open]", form).forEach((o) => { if (o !== f) o.open = false; }); });
       // Al desplegar una fila de escribir, el cursor queda listo en la casilla.
       $("summary", f).addEventListener("click", () => setTimeout(() => {
-        if (f.open) $("input[type=text]:not([data-ciudad-otra]), textarea", f)?.focus({ preventScroll: true });
+        if (f.open) $("textarea", f)?.focus({ preventScroll: true });
       }));
     });
     // En el celular, el botón flotante de WhatsApp se esconde mientras queda encima del formulario
@@ -681,7 +700,7 @@
     form.addEventListener("input", () => { error.hidden = true; pintarFilas(); });
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const datos = CAMPOS.map(([id, nombre]) => [nombre, form.elements[id].value.trim()]).filter(([, v]) => v);
+      const datos = CAMPOS.map(([id, nombre]) => [nombre, valorDe(id, true)]).filter(([, v]) => v);
       if (!datos.length) { error.hidden = false; fila("arma-talla").open = true; return; }
       if (!ciudadGuardada()) fila("arma-ciudad").open = true;
       const ciudad = exigirCiudad($(".ciudad", form));

@@ -10,7 +10,9 @@
     "portada.categorias: qué joya se muestra en el cuadro de cada categoría (\"Colección · Categoría\": id). Las que no estén aquí usan una joya destacada.",
     "portada.categorias_joyas: qué categorías de Joyas aparecen en 'Nuestras categorías' del inicio, en ese orden (por ejemplo Cadenas Dama, Aretes, Dijes, Cadenas Caballero, Balinería…).",
     "encuadre: para corregir a mano cómo se recorta la foto de una joya hecha a mano. x / y = dónde está la joya (0 = izquierda/arriba, 0.5 = centro, 1 = derecha/abajo); zoom = cuánto acercar (1 = nada, 1.5 = bastante). Las demás fotos se centran solas en la joya.",
-    "arma_tu_pulsera.ocultar_paginas: páginas del catálogo PDF que NO se muestran en la página Arma tu pulsera (por número de página)."
+    "arma_tu_pulsera.ocultar_paginas: páginas del catálogo PDF que NO se muestran en la página Arma tu pulsera (por número de página).",
+    "arma_tu_pulsera.listas: lo que el cliente puede elegir en Arma tu pulsera. Para quitar algo que se agotó, bórralo de la lista; para agregar, escríbelo igual que los demás. En Herraje el número es el precio.",
+    "arma_tu_pulsera.colores: el color del puntico que acompaña a cada hilo o neopreno."
   ],
   "destacados": [
     "GG-001",
@@ -176,6 +178,46 @@
     "categorias_joyas": ["Cadenas Dama", "Aretes", "Dijes"]
   },
   "arma_tu_pulsera": {
-    "ocultar_paginas": [63]
+    "ocultar_paginas": [63],
+    "listas": {
+      "Hilo": {
+        "Chino 0.8 mm": ["Negro", "Rojo", "Beige oscuro", "Azul rey eléctrico", "Rosado", "Lila"],
+        "Chino 1.0 mm": ["Negro", "Rojo", "Beige", "Celeste", "Morado", "Amarillo", "Caqui oscuro", "Violet red", "Diente de nieve", "Café rojo"],
+        "Chino 1.5 mm": ["Rojo", "Negro"]
+      },
+      "Balines": {
+        "Lisos": ["3 mm", "4 mm", "5 mm", "6 mm", "7 mm"],
+        "Diamantados": ["3 mm", "4 mm", "6 mm", "8 mm"],
+        "Fusco": ["6 mm"],
+        "Italianos": ["3 mm"]
+      },
+      "Neoprenos": {
+        "Liso 4 mm": ["Rojo", "Negro"],
+        "Liso 6 mm": ["Rojo", "Azul oscuro", "Amarillo", "Lila", "Rosa", "Negro"],
+        "Liso 8 mm": ["Amarillo", "Azul oscuro", "Rojo", "Negro"],
+        "Rayado 6 mm": ["Rojo"],
+        "Rayado 8 mm": ["Amarillo", "Azul oscuro", "Rojo", "Negro"]
+      },
+      "Herraje": {
+        "Van Cleef": {
+          "Van Cleef dorado pequeño": 30000,
+          "Van Cleef dorado mediano": 40000,
+          "Van Cleef rojo pequeño": 45000,
+          "Van Cleef blanco pequeño": 45000,
+          "Van Cleef negro pequeño": 45000,
+          "Van Cleef verde pequeño": 45000,
+          "Van Cleef azul pequeño": 45000
+        },
+        "Rolex": { "Corona Rolex mini": 35000, "Corona Rolex pequeño": 40000, "Centro Rolex": 50000 },
+        "Equinos": { "Equino pequeño": 40000, "Equino mediano": 75000, "Equino pequeño sin argollas": 40000 },
+        "Santos": { "Guadalupe": 35000, "San Miguel": 61000, "Centro cruz": 26000 },
+        "Otros": { "Indio": 70000, "Dólar": 55000, "Corazón verde vacío": 45000, "Colombia (Goldfield)": 10000 }
+      }
+    },
+    "colores": {
+      "Negro": "#17181a", "Rojo": "#cc1216", "Beige": "#b48a50", "Beige oscuro": "#a67a3c", "Azul rey eléctrico": "#1a20cf", "Azul oscuro": "#0b1560",
+      "Rosado": "#f5317a", "Rosa": "#eba0b4", "Lila": "#9d88b8", "Celeste": "#1fa5b8", "Morado": "#55209f", "Amarillo": "#efb30c",
+      "Caqui oscuro": "#8f7d75", "Violet red": "#7a1a42", "Diente de nieve": "#dcc9a6", "Café rojo": "#77302a"
+    }
   }
 }

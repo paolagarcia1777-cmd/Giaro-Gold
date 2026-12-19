@@ -492,7 +492,24 @@ select.campo { padding-right: 40px; background-image: url("data:image/svg+xml,%3
 .arma-tallas small { font-size: .68rem; font-weight: 400; }
 .arma-tallas label:hover span { border-color: var(--oro); }
 .arma-tallas input:checked + span { border-color: var(--tinta); background: var(--tinta); color: #fff; }
-.arma-tallas input:focus-visible + span { outline: 2px solid var(--oro); outline-offset: 2px; }
+.arma-tallas input:focus-visible + span, .arma-chips input:focus-visible + span { outline: 2px solid var(--oro); outline-offset: 2px; }
+/* Listas para elegir: los grupos son pestañas y las opciones, botones que se marcan */
+.arma-pestanas { display: flex; margin-bottom: 10px; border-bottom: 1px solid var(--linea); }
+.arma-pestanas button { position: relative; flex: 1 1 auto; min-height: 40px; margin: 0 0 -1px; padding: 4px 4px 6px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--suave); font: inherit; font-size: .76rem; font-weight: 500; line-height: 1.3; cursor: pointer; transition: color var(--t), border-color var(--t); }
+.arma-pestanas small { display: block; font-size: .7rem; font-weight: 400; }
+.arma-pestanas button[aria-pressed="true"] { border-color: var(--oro); color: var(--tinta); font-weight: 600; }
+.arma-pestanas .marcada::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--oro); }
+.arma-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.arma-chips[hidden] { display: none; }
+.arma-chips label { position: relative; cursor: pointer; }
+.arma-chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.arma-chips span { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 12px; border: 1px solid var(--linea); background: var(--blanco); font-size: .8rem; font-weight: 500; line-height: 1.25; transition: border-color var(--t), background var(--t), color var(--t); }
+.arma-chips i { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .7); }
+.arma-chips--precio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.arma-chips--precio span { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; height: 100%; min-height: 48px; }
+.arma-chips small { font-size: .72rem; font-weight: 400; }
+.arma-chips label:hover span { border-color: var(--oro); }
+.arma-chips input:checked + span { border-color: var(--tinta); background: var(--tinta); color: #fff; }
 .campo--texto { min-height: 92px; padding: 12px 16px; line-height: 1.5; resize: vertical; font: inherit; font-size: 16px; }
 .arma-form .error { margin: 0; color: #a3392b; font-size: .82rem; }
 .arma-form .btn svg { width: 20px; height: 20px; }
