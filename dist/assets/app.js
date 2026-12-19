@@ -476,19 +476,25 @@
   }
 
   /* ---------- inicio: carrusel de joyas (se desliza con el dedo o con las flechas) ---------- */
-  function iniciarCarrusel() {
-    const raiz = $("[data-carrusel]");
-    if (!raiz) return;
+  // Carruseles del inicio (las joyas de arriba y las categorías). `clave` identifica cada uno
+  // para volver al mismo lugar; el de arriba además avanza solo (data-carrusel-auto).
+  function iniciarCarruseles() {
+    $$("[data-carrusel]").forEach((raiz, k) => iniciarCarrusel(raiz, k ? `carrusel${k}` : "carrusel"));
+  }
+
+  function iniciarCarrusel(raiz, clave) {
     const pista = $("[data-carrusel-pista]", raiz);
     const ant = $("[data-carrusel-ant]", raiz);
     const sig = $("[data-carrusel-sig]", raiz);
     const progreso = $("[data-carrusel-progreso]", raiz);
+    const automatico = raiz.hasAttribute("data-carrusel-auto");
 
     // Carrusel infinito: las fotos se repiten antes y después (copias ocultas para lectores de
     // pantalla). Cuando el carrusel se detiene sobre una copia, salta sin que se note a la misma
     // foto del grupo del centro. Así, después de la última foto sigue la primera, sin fin.
     const originales = [...pista.children];
     const n = originales.length;
+    const paso = () => originales[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(pista).columnGap) || 0);
     const infinito = n > 1;
     if (infinito) {
       const copiar = (el) => {
@@ -498,10 +504,11 @@
         c.querySelectorAll("img").forEach((img) => { img.alt = ""; });
         return c;
       };
+      // Una copia antes, y después las que hagan falta para que la pantalla nunca quede vacía.
+      const despues = Math.ceil(pista.clientWidth / (paso() * n)) + 1;
       pista.prepend(...originales.map(copiar));
-      pista.append(...originales.map(copiar));
+      for (let r = 0; r < despues; r++) pista.append(...originales.map(copiar));
     }
-    const paso = () => originales[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(pista).columnGap) || 0);
     const vuelta = () => paso() * n; // ancho de un grupo completo de fotos
     let ocupado = false; // dedo o mouse encima: no se salta mientras se arrastra
     const normalizar = () => {
@@ -510,14 +517,20 @@
       const x = pista.scrollLeft;
       if (x < W - 1 || x > 2 * W - 1) pista.scrollLeft = ((((x - W) % W) + W) % W) + W;
     };
+    let reposo = null;
     const actualizar = () => {
+      if (!progreso) return;
       const i = ((Math.round(pista.scrollLeft / paso()) % n) + n) % n;
       progreso.style.width = `${((i + 1) / n) * 100}%`;
     };
-    const mover = (dir) => pista.scrollBy({ left: dir * paso(), behavior: "smooth" });
+    // Antes de avanzar con las flechas se vuelve al grupo del centro, para nunca chocar con un extremo.
+    const mover = (dir) => {
+      clearTimeout(reposo);
+      normalizar();
+      pista.scrollBy({ left: dir * paso(), behavior: "smooth" });
+    };
 
     // Saltar solo cuando el carrusel quedó quieto (así no se corta el deslizamiento).
-    let reposo = null;
     const alReposar = () => { clearTimeout(reposo); reposo = setTimeout(normalizar, 160); };
     pista.addEventListener("scroll", () => { actualizar(); alReposar(); }, { passive: true });
     if ("onscrollend" in window) pista.addEventListener("scrollend", () => { clearTimeout(reposo); normalizar(); });
@@ -550,7 +563,7 @@
     let reloj = null;
     let encima = false;
     const detener = () => { clearInterval(reloj); reloj = null; };
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (automatico && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       reloj = setInterval(() => {
         if (document.hidden || encima) return;
         mover(1);
@@ -582,26 +595,28 @@
     });
     const soltar = (e) => {
       if (!arrastre) return;
-      const { x, movio } = arrastre;
+      const { x, izq, movio } = arrastre;
       arrastre = null;
       if (!movio) return;
       ocupado = false;
       pista.classList.remove("arrastrando");
       ignorarClic = true;
       setTimeout(() => { ignorarClic = false; }, 300);
+      // Cuántas fotos se arrastró (al menos una si el arrastre fue claro), contando desde donde empezó.
       const dx = e.clientX - x;
       const p = paso();
-      const i = dx < -30 ? Math.ceil(pista.scrollLeft / p) : dx > 30 ? Math.floor(pista.scrollLeft / p) : Math.round(pista.scrollLeft / p);
-      pista.scrollTo({ left: i * p, behavior: "smooth" });
+      let k = Math.round(-dx / p);
+      if (k === 0 && Math.abs(dx) > 30) k = dx < 0 ? 1 : -1;
+      pista.scrollTo({ left: (Math.round(izq / p) + k) * p, behavior: "smooth" });
     };
     addEventListener("pointerup", soltar);
     addEventListener("pointercancel", soltar);
 
     // Posición inicial: la primera foto del grupo del centro (o donde estaba al volver de una joya).
     if (infinito) pista.scrollLeft = vuelta();
-    datosLugar.carrusel = () => Math.round(pista.scrollLeft);
+    datosLugar[clave] = () => Math.round(pista.scrollLeft);
     pista.addEventListener("scroll", guardarLugarLuego, { passive: true });
-    if (lugarGuardado && lugarGuardado.carrusel) { pista.scrollLeft = lugarGuardado.carrusel; normalizar(); detener(); }
+    if (lugarGuardado && lugarGuardado[clave]) { pista.scrollLeft = lugarGuardado[clave]; normalizar(); detener(); }
     ant.addEventListener("click", () => { detener(); mover(-1); });
     sig.addEventListener("click", () => { detener(); mover(1); });
     // Al cambiar el tamaño de la ventana se mantiene la misma foto al comienzo.
@@ -671,29 +686,6 @@
   }
 
   /* ---------- inicio: fila de categorías que se desliza ---------- */
-  function iniciarDeslizables() {
-    $$("[data-deslizable]").forEach((raiz, n) => {
-      const pista = $(".circulos", raiz);
-      const ant = $("[data-deslizable-ant]", raiz);
-      const sig = $("[data-deslizable-sig]", raiz);
-      const actualizar = () => {
-        raiz.classList.toggle("desliza", pista.scrollWidth > pista.clientWidth + 4);
-        ant.disabled = pista.scrollLeft <= 4;
-        sig.disabled = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 4;
-      };
-      const mover = (dir) => pista.scrollBy({ left: dir * pista.clientWidth * 0.8, behavior: "smooth" });
-      ant.addEventListener("click", () => mover(-1));
-      sig.addEventListener("click", () => mover(1));
-      pista.addEventListener("scroll", actualizar, { passive: true });
-      pista.addEventListener("scroll", guardarLugarLuego, { passive: true });
-      addEventListener("resize", actualizar);
-      // Al volver desde una categoría, la fila queda donde estaba
-      datosLugar[`fila${n}`] = () => Math.round(pista.scrollLeft);
-      if (lugarGuardado && lugarGuardado[`fila${n}`]) pista.scrollLeft = lugarGuardado[`fila${n}`];
-      actualizar();
-    });
-  }
-
   /* ---------- página de búsqueda (las dos colecciones) ---------- */
   async function iniciarBusquedaGlobal() {
     const raiz = $("#buscador-global");
@@ -759,8 +751,7 @@
   iniciarCarrito();
   iniciarBuscadorCabecera();
   centrarChipActual();
-  iniciarCarrusel();
-  iniciarDeslizables();
+  iniciarCarruseles();
   iniciarCabeceraInteligente();
   iniciarArma();
   iniciarGuiaTallas();

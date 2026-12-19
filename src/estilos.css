@@ -184,7 +184,7 @@ svg { flex: none; }
 .menu-movil__sub a:first-child { grid-column: 1 / -1; font-size: .64rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--oro-osc); }
 
 /* ---------- inicio: carrusel de joyas (se desliza) ---------- */
-.carrusel { position: relative; background: var(--tinta); }
+.carrusel { position: relative; background: var(--blanco); }
 .carrusel__pista { display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 3px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .carrusel__pista::-webkit-scrollbar { display: none; }
 @media (hover: hover) and (pointer: fine) { .carrusel__pista { cursor: grab; } }
@@ -192,7 +192,7 @@ svg { flex: none; }
 .carrusel__pista.arrastrando .carrusel__item img { transform: none; }
 .carrusel__item img { -webkit-user-drag: none; }
 .carrusel__pista:focus-visible { outline: 2px solid var(--oro-claro); outline-offset: -2px; }
-.carrusel__item { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; scroll-snap-align: start; background: var(--grafito); color: #fff; text-decoration: none; }
+.carrusel__item { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; scroll-snap-align: start; background: var(--crema); color: #fff; text-decoration: none; }
 .carrusel__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
 .carrusel__item:hover img { transform: scale(1.04); }
 .carrusel__flecha { display: none; }
@@ -239,25 +239,25 @@ svg { flex: none; }
 /* Inicio: categorías en cuadros */
 .cat-inicio__enlaces { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 14px 36px; margin-top: 26px; }
 /* Una sola fila, mezclada, que se desliza con el dedo (en computador caben todas o salen flechas) */
-.cats-fila { position: relative; }
-.circulos--cuadrados { flex-wrap: nowrap; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.circulos--cuadrados .circulo, .circulos--cuadrados .circulo__img { width: 100px; }
-.circulos--cuadrados .circulo__img { height: 100px; padding: 3px; border-radius: 0; overflow: hidden; }
-.circulos--cuadrados .circulo__img img { border-radius: 0; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
-.circulos--cuadrados .circulo:hover .circulo__img img { transform: scale(1.05); }
-.circulos--cuadrados .circulo__nombre { margin-top: 10px; font-family: var(--titulo); font-size: .76rem; letter-spacing: .06em; }
-.cats-fila__flecha { display: none; }
-@media (min-width: 900px) {
-  .circulos--cuadrados { flex-wrap: nowrap; gap: 24px; overflow-x: auto; margin: 0; padding: 0 0 4px; }
-  .circulos--cuadrados .circulo, .circulos--cuadrados .circulo__img { width: 170px; }
-  .circulos--cuadrados .circulo__img { height: 170px; padding: 5px; }
-  .circulos--cuadrados .circulo__nombre { margin-top: 14px; font-size: .9rem; }
-  .cats-fila.desliza .cats-fila__flecha { position: absolute; top: 85px; z-index: 2; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(166, 134, 54, .25); border-radius: 50%; background: rgba(255, 255, 255, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--tinta); cursor: pointer; transform: translateY(-50%); transition: opacity var(--t), background var(--t), color var(--t); }
-  .cats-fila__flecha:hover { background: rgba(255, 255, 255, .85); color: var(--oro-osc); }
-  .cats-fila__flecha svg { width: 20px; height: 20px; stroke-width: 1.8; }
-  .cats-fila__flecha--ant { left: -12px; }
-  .cats-fila__flecha--sig { right: -12px; }
-  .cats-fila__flecha[disabled] { opacity: 0; pointer-events: none; }
+/* Inicio: categorías en carrusel infinito, más pequeñas que las joyas de arriba */
+.cats-carrusel { position: relative; }
+.cats-carrusel__pista { display: grid; grid-auto-flow: column; grid-auto-columns: 40%; gap: 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.cats-carrusel__pista::-webkit-scrollbar { display: none; }
+.cats-carrusel__pista:focus-visible { outline: 2px solid var(--oro); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .cats-carrusel__pista { cursor: grab; } }
+.cats-carrusel__pista.arrastrando { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.cat-tarjeta { display: block; scroll-snap-align: start; text-align: center; text-decoration: none; color: var(--texto); }
+.cat-tarjeta__img { display: block; aspect-ratio: 1; overflow: hidden; background: var(--crema); }
+.cat-tarjeta__img img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
+.cat-tarjeta:hover .cat-tarjeta__img img { transform: scale(1.05); }
+.cats-carrusel__pista.arrastrando .cat-tarjeta__img img { transform: none; }
+.cat-tarjeta__nombre { display: block; margin-top: 10px; font-size: .78rem; font-weight: 500; letter-spacing: .06em; }
+@media (min-width: 640px) { .cats-carrusel__pista { grid-auto-columns: 24%; } }
+@media (min-width: 1000px) {
+  .cats-carrusel__pista { grid-auto-columns: calc((100% - 5 * 4px) / 5.5); }
+  .cat-tarjeta__nombre { margin-top: 12px; font-size: .88rem; }
+  /* flechas centradas sobre la foto (la tarjeta tiene el nombre debajo) */
+  .cats-carrusel__flecha { top: calc(50% - 18px); }
 }
 
 /* ---------- inicio: Arma tu pulsera ---------- */

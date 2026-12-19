@@ -400,7 +400,8 @@ for (let i = 0; i < Math.max(CATEGORIAS.propio.length, catsJoyasInicio.length); 
   if (CATEGORIAS.propio[i]) catsInicio.push(CATEGORIAS.propio[i]);
   if (catsJoyasInicio[i]) catsInicio.push(catsJoyasInicio[i]);
 }
-const TAM_CARRUSEL = "(min-width: 1000px) 25vw, (min-width: 640px) 46vw, 80vw";
+const TAM_CARRUSEL = "(min-width: 1000px) 25vw, (min-width: 640px) 38vw, 62vw";
+const TAM_CATS = "(min-width: 1000px) 18vw, (min-width: 640px) 24vw, 40vw";
 escribir("/", layout({
   titulo: "Inicio",
   ruta: "/",
@@ -413,7 +414,7 @@ escribir("/", layout({
     sameAs: [N.instagram, N.tiktok, N.facebook].filter(Boolean),
   })}</script>`,
   contenido: `
-<section class="carrusel" aria-roledescription="carrusel" aria-label="Joyas hechas a mano" data-carrusel>
+<section class="carrusel" aria-roledescription="carrusel" aria-label="Joyas hechas a mano" data-carrusel data-carrusel-auto>
   <h1 class="oculto">${esc(N.marca)} · Joyas en oro laminado 18k tejidas a mano</h1>
   <div class="carrusel__pista" data-carrusel-pista tabindex="0" aria-label="Desliza para ver más joyas">${joyasCarrusel.map((p, i) => `
     <a class="carrusel__item" href="/producto/${p.slug}/" aria-label="${esc(p.nombre)}">
@@ -428,11 +429,18 @@ escribir("/", layout({
 <section class="seccion seccion--menos-abajo" aria-labelledby="t-categorias">
   <div class="contenedor">
     <h2 class="titulo-lineas titulo-lineas--izq" id="t-categorias">Nuestras categorías</h2>
-    <div class="cats-fila" data-deslizable>
-      ${circulosCategorias("propio", "circulos--cuadrados", catsInicio)}
-      <button type="button" class="cats-fila__flecha cats-fila__flecha--ant" data-deslizable-ant aria-label="Categorías anteriores" disabled>${IC.izq}</button>
-      <button type="button" class="cats-fila__flecha cats-fila__flecha--sig" data-deslizable-sig aria-label="Más categorías">${IC.der}</button>
+  </div>
+  <div class="cats-carrusel" aria-roledescription="carrusel" aria-label="Nuestras categorías" data-carrusel>
+    <div class="cats-carrusel__pista" data-carrusel-pista tabindex="0" aria-label="Desliza para ver más categorías">${catsInicio.map((c) => `
+      <a class="cat-tarjeta" href="${c.ruta}">
+        <span class="cat-tarjeta__img"><img src="/${esc(c.foto)}" sizes="${TAM_CATS}" alt="" loading="lazy" decoding="async" width="600" height="750"></span>
+        <span class="cat-tarjeta__nombre">${esc(c.nombre)}</span>
+      </a>`).join("")}
     </div>
+    <button type="button" class="carrusel__flecha carrusel__flecha--ant cats-carrusel__flecha" data-carrusel-ant aria-label="Categorías anteriores">${IC.izq}</button>
+    <button type="button" class="carrusel__flecha carrusel__flecha--sig cats-carrusel__flecha" data-carrusel-sig aria-label="Más categorías">${IC.der}</button>
+  </div>
+  <div class="contenedor">
     <p class="cat-inicio__enlaces"><a class="enlace-flecha" href="${COL.propio.ruta}">Ver tejidos ${IC.flecha}</a>${catsJoyasInicio.length ? `<a class="enlace-flecha" href="${COL.encargo.ruta}">Ver joyas ${IC.flecha}</a>` : ""}</p>
   </div>
 </section>
