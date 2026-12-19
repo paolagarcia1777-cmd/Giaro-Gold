@@ -49,11 +49,18 @@ for (const original of todos) {
       reporte.push(`- **${p.id}** ${p.nombre}: precio fijo ${formatoCOP(fijo)}, igual o menor que el costo (${formatoCOP(p.precio_base)})`);
     }
   }
+  // "a_consultar": true → se publica con "Precio a consultar" hasta que se le ponga precio_venta.
+  const aConsultar = p.tipo === "encargo" && cambios.a_consultar === true && !("precio_venta" in cambios);
+  if (aConsultar) p.precio_venta = null;
+  // Si el mayorista no muestra precio, la disponibilidad sale de sus unidades en stock.
+  if (!p.precio_base && (aConsultar || "precio_venta" in cambios) && !("disponible" in cambios)) {
+    p.disponible = /en stock/i.test(p.stock_origen || "");
+  }
   p.slug = `${p.id.toLowerCase()}-${slug(p.nombre).slice(0, 60)}`;
   p.destacado = destacados.includes(p.id);
   p.visible = !ocultos.has(p.id) && Boolean(p.imagenes?.length) &&
-    (p.precio_venta != null || (p.tipo === "encargo" && ajustes.mostrar_sin_precio));
-  if (p.precio_venta == null) p.disponible = false;
+    (p.precio_venta != null || aConsultar || (p.tipo === "encargo" && ajustes.mostrar_sin_precio));
+  if (p.precio_venta == null && !aConsultar) p.disponible = false;
 
   productos.push({
     id: p.id,

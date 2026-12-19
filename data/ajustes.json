@@ -3,7 +3,7 @@
     "Este archivo NO se borra al volver a extraer datos. Úsalo para corregir o completar productos.",
     "destacados: ids que aparecen primero en su colección.",
     "ocultar: ids que no deben aparecer en el sitio.",
-    "productos: cambios por id. Campos permitidos: nombre, descripcion, categoria, disponible, imagenes, miniatura, precio_base (solo tejidos), precio_venta (solo Joyas: precio final al público, reemplaza la regla de precios). Las fotos nuevas van en public/img/fotos/ (esa carpeta no se borra al volver a extraer el catálogo).",
+    "productos: cambios por id. Campos permitidos: nombre, descripcion, categoria, disponible, imagenes, miniatura, precio_base (solo tejidos), precio_venta (solo Joyas: precio final al público, reemplaza la regla de precios), a_consultar (solo Joyas: true = se publica con 'Precio a consultar'). Las fotos nuevas van en public/img/fotos/ (esa carpeta no se borra al volver a extraer el catálogo).",
     "mostrar_sin_precio: si es true, los productos del mayorista sin precio se muestran como 'Precio a consultar'.",
     "portada.carrusel: las joyas que se deslizan al comienzo del inicio, en ese orden. Si la lista está vacía, se usan las primeras joyas hechas a mano disponibles.",
     "portada.categorias: qué joya se muestra en el cuadro de cada categoría (\"Colección · Categoría\": id). Las que no estén aquí usan una joya destacada.",
@@ -119,7 +119,12 @@
     "EN-126041": { "precio_venta": 145000 },
     "EN-5136027": { "precio_venta": 185000 },
     "EN-5136028": { "precio_venta": 270000 },
-    "EN-5136029": { "precio_venta": 280000 }
+    "EN-5136029": { "precio_venta": 280000 },
+    "EN-24506003": { "a_consultar": true },
+    "EN-18602019": { "a_consultar": true },
+    "EN-24594003": { "nombre": "Candonga infinito cristal", "a_consultar": true },
+    "EN-35594003": { "a_consultar": true },
+    "EN-19172012": { "a_consultar": true }
   },
   "encuadre": {
     "GG-007": { "x": 0.5, "y": 0.5, "zoom": 1 },
@@ -127,7 +132,12 @@
     "GG-064": { "x": 0.5, "y": 0.6, "zoom": 1 },
     "GG-074": { "x": 0.5, "y": 0.61, "zoom": 1 },
     "GG-076": { "x": 0.5, "y": 0.5, "zoom": 1 },
-    "GG-077": { "x": 0.5, "y": 0.5, "zoom": 1 }
+    "GG-077": { "x": 0.5, "y": 0.5, "zoom": 1 },
+    "EN-24506003": { "x": 0.5, "y": 0.5, "zoom": 1 },
+    "EN-18602019": { "x": 0.5, "y": 0.5, "zoom": 1 },
+    "EN-24594003": { "x": 0.515, "y": 0.5, "zoom": 1 },
+    "EN-35594003": { "x": 0.48, "y": 0.5, "zoom": 1 },
+    "EN-19172012": { "x": 0.5, "y": 0.5, "zoom": 1 }
   },
   "portada": {
     "carrusel": ["GG-012", "GG-035", "GG-005", "GG-048", "GG-038", "GG-081", "GG-032", "GG-083", "GG-074", "GG-063", "GG-047", "GG-062"],

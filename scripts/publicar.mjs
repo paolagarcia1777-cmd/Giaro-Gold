@@ -24,8 +24,9 @@ function correr(comando, opciones = {}) {
   return r.status === 0;
 }
 function git(...a) {
-  const r = spawnSync("git", a, { cwd: ruta(), encoding: "utf8" });
-  if (r.status !== 0) fallar(`git ${a[0]} falló:\n${(r.stderr || r.stdout || "").trim()}`);
+  // maxBuffer amplio: si cambian todas las páginas, el diff que se revisa pasa de 1 MB.
+  const r = spawnSync("git", a, { cwd: ruta(), encoding: "utf8", maxBuffer: 512 * 1024 * 1024 });
+  if (r.status !== 0) fallar(`git ${a[0]} falló:\n${(r.error?.message || r.stderr || r.stdout || "").trim().slice(0, 2000)}`);
   return r.stdout.trim();
 }
 

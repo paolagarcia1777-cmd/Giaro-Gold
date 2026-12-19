@@ -189,6 +189,13 @@
     return `Hola, me interesa ${p.nombre}${cant} (Ref. ${p.referencia}) — ${precio}.${n ? ` Nota: ${n}.` : ""} Ciudad: ${ciudad}. ¿Está disponible?`;
   }
 
+  // Total del pedido. Las joyas con "Precio a consultar" no suman: se avisan aparte.
+  function textoTotal(items, conConsultar) {
+    const total = items.reduce((s, it) => s + (it.precio || 0) * it.cantidad, 0);
+    if (!items.some((it) => it.precio == null)) return "$" + miles(total);
+    return total ? "$" + miles(total) + conConsultar : "a consultar";
+  }
+
   function mensajePedido(items, ciudad) {
     let n = 0;
     const bloques = ["propio", "encargo"].map((tipo) => {
@@ -201,9 +208,7 @@
       });
       return `${COLECCION[tipo].nombre} (${COLECCION[tipo].entrega}):\n${lineas.join("\n")}`;
     }).filter(Boolean);
-    const total = items.reduce((s, it) => s + (it.precio || 0) * it.cantidad, 0);
-    const consultar = items.some((it) => it.precio == null) ? " (+ productos a consultar)" : "";
-    return `Hola, me interesan estos productos:\n\n${bloques.join("\n\n")}\n\nTotal: $${miles(total)}${consultar}\nCiudad: ${ciudad}. ¿Están disponibles?`;
+    return `Hola, me interesan estos productos:\n\n${bloques.join("\n\n")}\n\nTotal: ${textoTotal(items, " (+ productos a consultar)")}\nCiudad: ${ciudad}. ¿Están disponibles?`;
   }
 
   function pedirProducto(id, cantidad = 1, bloque = null, nota = "") {
@@ -280,8 +285,7 @@
         return grupo.length ? `<p class="carrito__grupo">${COLECCION[tipo].nombre} · ${COLECCION[tipo].entrega}</p>${grupo.map(filaItem).join("")}` : "";
       }).join("");
     }
-    const total = carrito.reduce((s, it) => s + (it.precio || 0) * it.cantidad, 0);
-    $("#carrito-total").textContent = "$" + miles(total);
+    $("#carrito-total").textContent = textoTotal(carrito, " + a consultar");
     $("#carrito-enviar").disabled = !carrito.length;
   }
 

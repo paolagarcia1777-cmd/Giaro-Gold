@@ -580,7 +580,7 @@ for (const p of productos) {
     imagen: ogProducto.get(p.id),
     tipoOG: "product",
     productosPagina: relacionados,
-    extraHead: `<meta property="product:price:amount" content="${p.precio_venta ?? ""}">\n<meta property="product:price:currency" content="COP">\n<script type="application/ld+json">${jsonSeguro(ld)}</script>`,
+    extraHead: `${p.precio_venta == null ? "" : `<meta property="product:price:amount" content="${p.precio_venta}">\n<meta property="product:price:currency" content="COP">\n`}<script type="application/ld+json">${jsonSeguro(ld)}</script>`,
     contenido: `
 <div class="contenedor">
   <div class="ficha-nav">
