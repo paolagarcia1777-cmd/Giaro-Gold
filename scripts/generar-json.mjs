@@ -22,6 +22,7 @@ function tipoOracion(t) {
 
 const reporte = [];
 const ocultos = new Set(ajustes.ocultar || []);
+const categoriasOcultas = new Set(ajustes.ocultar_categorias || []); // "Colección · Categoría"
 const destacados = ajustes.destacados || [];
 
 const todos = [
@@ -58,7 +59,8 @@ for (const original of todos) {
   }
   p.slug = `${p.id.toLowerCase()}-${slug(p.nombre).slice(0, 60)}`;
   p.destacado = destacados.includes(p.id);
-  p.visible = !ocultos.has(p.id) && Boolean(p.imagenes?.length) &&
+  const catOculta = categoriasOcultas.has(`${p.tipo === "propio" ? "Tejidos" : "Joyas"} · ${p.categoria}`);
+  p.visible = !ocultos.has(p.id) && !catOculta && Boolean(p.imagenes?.length) &&
     (p.precio_venta != null || aConsultar || (p.tipo === "encargo" && ajustes.mostrar_sin_precio));
   if (p.precio_venta == null && !aConsultar) p.disponible = false;
 
