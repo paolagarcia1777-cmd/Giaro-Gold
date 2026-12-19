@@ -3,7 +3,7 @@
     "Este archivo NO se borra al volver a extraer datos. Úsalo para corregir o completar productos.",
     "destacados: ids que aparecen primero en su colección.",
     "ocultar: ids que no deben aparecer en el sitio.",
-    "productos: cambios por id. Campos permitidos: nombre, descripcion, categoria, disponible, imagenes, miniatura, precio_base (solo tejidos). Las fotos nuevas van en public/img/fotos/ (esa carpeta no se borra al volver a extraer el catálogo).",
+    "productos: cambios por id. Campos permitidos: nombre, descripcion, categoria, disponible, imagenes, miniatura, precio_base (solo tejidos), precio_venta (solo Joyas: precio final al público, reemplaza la regla de precios). Las fotos nuevas van en public/img/fotos/ (esa carpeta no se borra al volver a extraer el catálogo).",
     "mostrar_sin_precio: si es true, los productos del mayorista sin precio se muestran como 'Precio a consultar'.",
     "portada.carrusel: las joyas que se deslizan al comienzo del inicio, en ese orden. Si la lista está vacía, se usan las primeras joyas hechas a mano disponibles.",
     "portada.categorias: qué joya se muestra en el cuadro de cada categoría (\"Colección · Categoría\": id). Las que no estén aquí usan una joya destacada.",
@@ -20,7 +20,7 @@
     "EN-236008",
     "GG-035"
   ],
-  "ocultar": ["GG-002", "GG-003", "GG-009", "GG-017"],
+  "ocultar": ["GG-002", "GG-003", "GG-009", "GG-017", "EN-110176", "EN-110204"],
   "mostrar_sin_precio": false,
   "productos": {
     "GG-074": {
@@ -35,7 +35,18 @@
     "GG-077": {
       "imagenes": ["img/fotos/GG-077-pulsera-san-benito.jpg"],
       "miniatura": "img/fotos/GG-077-pulsera-san-benito.jpg"
-    }
+    },
+    "EN-110168": { "precio_venta": 35000 },
+    "EN-5121126": { "precio_venta": 100000 },
+    "EN-110167": { "precio_venta": 245000 },
+    "EN-110180": { "precio_venta": 45000 },
+    "EN-110192": { "precio_venta": 70000 },
+    "EN-110203": { "precio_venta": 40000 },
+    "EN-110208": { "precio_venta": 130000 },
+    "EN-110235": { "precio_venta": 130000 },
+    "EN-110256": { "precio_venta": 125000 },
+    "EN-5121133": { "precio_venta": 100000 },
+    "EN-5121135": { "precio_venta": 111000 }
   },
   "encuadre": {
     "GG-007": { "x": 0.5, "y": 0.5, "zoom": 1 },

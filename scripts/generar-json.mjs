@@ -40,6 +40,15 @@ for (const original of todos) {
   if (p.tipo === "encargo" && p.precio_base && !(p.precio_venta > p.precio_base)) {
     throw new Error(`Precio de venta inválido para ${p.id}`);
   }
+  // Precio final puesto a mano en ajustes.json: reemplaza la regla. Solo avisa en el reporte si no deja ganancia.
+  if (p.tipo === "encargo" && "precio_venta" in cambios) {
+    const fijo = cambios.precio_venta;
+    if (!Number.isInteger(fijo) || fijo <= 0) throw new Error(`ajustes.json: precio_venta inválido para ${p.id}`);
+    p.precio_venta = fijo;
+    if (p.precio_base && fijo <= p.precio_base) {
+      reporte.push(`- **${p.id}** ${p.nombre}: precio fijo ${formatoCOP(fijo)}, igual o menor que el costo (${formatoCOP(p.precio_base)})`);
+    }
+  }
   p.slug = `${p.id.toLowerCase()}-${slug(p.nombre).slice(0, 60)}`;
   p.destacado = destacados.includes(p.id);
   p.visible = !ocultos.has(p.id) && Boolean(p.imagenes?.length) &&
