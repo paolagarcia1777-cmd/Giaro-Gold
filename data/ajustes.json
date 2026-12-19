@@ -20,7 +20,7 @@
     "EN-236008",
     "GG-035"
   ],
-  "ocultar": ["GG-002", "GG-003", "GG-009", "GG-017", "EN-110176", "EN-110204", "EN-160228"],
+  "ocultar": ["GG-002", "GG-003", "GG-009", "GG-017", "EN-110176", "EN-110204", "EN-160228", "EN-220001"],
   "mostrar_sin_precio": false,
   "productos": {
     "GG-074": {
@@ -82,7 +82,28 @@
     "EN-5161114": { "precio_venta": 75000 },
     "EN-5161116": { "precio_venta": 70000 },
     "EN-5161120": { "precio_venta": 145000 },
-    "EN-5161121": { "precio_venta": 135000 }
+    "EN-5161121": { "precio_venta": 135000 },
+    "EN-221902": { "precio_venta": 230000 },
+    "EN-221401": { "precio_venta": 115000 },
+    "EN-221607": { "precio_venta": 100000 },
+    "EN-221709": { "precio_venta": 75000 },
+    "EN-221910": { "precio_venta": 100000 },
+    "EN-221917": { "precio_venta": 80000 },
+    "EN-221812": { "precio_venta": 360000 },
+    "EN-221920": { "precio_venta": 190000 },
+    "EN-221813": { "precio_venta": 140000 },
+    "EN-222100": { "precio_venta": 155000 },
+    "EN-221802": { "precio_venta": 85000 },
+    "EN-221817": { "precio_venta": 145000 },
+    "EN-51818100": { "precio_venta": 160000 },
+    "EN-51818101": { "precio_venta": 155000 },
+    "EN-51818102": { "precio_venta": 85000 },
+    "EN-51818103": { "precio_venta": 95000 },
+    "EN-51818104": { "precio_venta": 220000 },
+    "EN-51818105": { "precio_venta": 125000 },
+    "EN-51818106": { "precio_venta": 205000 },
+    "EN-221928": { "precio_venta": 155000 },
+    "EN-51818109": { "precio_venta": 80000 }
   },
   "encuadre": {
     "GG-007": { "x": 0.5, "y": 0.5, "zoom": 1 },
