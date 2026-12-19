@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/estilos.css?v=dc0149f5">
+<link rel="stylesheet" href="/assets/estilos.css?v=611babbf">
 
 </head>
 <body>
@@ -98,39 +98,44 @@
       <p class="nota">Toca una imagen para verla en grande.</p>
     </section>
     <form class="arma-form" id="tu-pulsera" data-arma novalidate>
-      <h2 class="arma-form__titulo">Tu pulsera</h2>
-      <div class="arma-form__campo">
-        <div class="campo-cab"><label class="etiqueta-campo" for="arma-talla">Talla</label><button type="button" class="enlace-guia" data-abrir-guia aria-haspopup="dialog">¿Cuál es mi talla?</button></div>
-        <select id="arma-talla" class="campo" name="arma-talla">
-          <option value="">Elige la talla…</option>
-          <option value="XS (12 cm)">XS · 12 cm</option><option value="S (14 cm)">S · 14 cm</option><option value="M (16 cm)">M · 16 cm</option><option value="L (18 cm)">L · 18 cm</option><option value="XL (20 cm)">XL · 20 cm</option>
-          <option value="No sé mi talla">No sé mi talla</option>
-        </select>
-      </div>
-      <div class="arma-form__campo">
-        <label class="etiqueta-campo" for="arma-hilo">Hilo (color y grosor)</label>
-        <input id="arma-hilo" class="campo" type="text" name="arma-hilo" placeholder="Ej: hilo chino 1.0 mm negro" autocomplete="off">
-      </div>
-      <div class="arma-form__campo">
-        <label class="etiqueta-campo" for="arma-balines">Balines</label>
-        <input id="arma-balines" class="campo" type="text" name="arma-balines" placeholder="Ej: diamantados de 6 mm" autocomplete="off">
-      </div>
-      <div class="arma-form__campo">
-        <label class="etiqueta-campo" for="arma-herraje">Herraje o dije</label>
-        <input id="arma-herraje" class="campo" type="text" name="arma-herraje" placeholder="Ej: Guadalupe" autocomplete="off">
-      </div>
-      <div class="arma-form__campo">
-        <label class="etiqueta-campo" for="arma-notas">¿Algo más?</label>
-        <textarea id="arma-notas" class="campo campo--texto" name="arma-notas" rows="4" placeholder="Cuéntanos todo lo que quieres: cantidad de balines, combinación de colores, si es para regalo…"></textarea>
-      </div>
-      
+      <div class="arma-form__cabeza"><h2 class="arma-form__titulo">Tu pulsera</h2><p class="nota">Toca cada opción para llenarla.</p></div>
+      <div class="arma-filas">
+        <details class="arma-fila" name="arma-fila" data-arma-fila="arma-talla">
+          <summary><span class="arma-fila__nombre">Talla</span><span class="arma-fila__valor" data-vacio="Elegir">Elegir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></summary>
+          <div class="arma-fila__campo">
+            <div class="arma-tallas" role="radiogroup" aria-label="Talla">
+              <label><input type="radio" name="arma-talla" value="XS (12 cm)"><span>XS<small>12 cm</small></span></label><label><input type="radio" name="arma-talla" value="S (14 cm)"><span>S<small>14 cm</small></span></label><label><input type="radio" name="arma-talla" value="M (16 cm)"><span>M<small>16 cm</small></span></label><label><input type="radio" name="arma-talla" value="L (18 cm)"><span>L<small>18 cm</small></span></label><label><input type="radio" name="arma-talla" value="XL (20 cm)"><span>XL<small>20 cm</small></span></label><label><input type="radio" name="arma-talla" value="No sé mi talla"><span>No sé mi talla</span></label>
+            </div>
+            <button type="button" class="enlace-guia" data-abrir-guia aria-haspopup="dialog">¿Cuál es mi talla?</button></div>
+        </details>
+        <details class="arma-fila" name="arma-fila" data-arma-fila="arma-hilo">
+          <summary><span class="arma-fila__nombre">Hilo</span><span class="arma-fila__valor" data-vacio="Escribir">Escribir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></summary>
+          <div class="arma-fila__campo"><input id="arma-hilo" class="campo" type="text" name="arma-hilo" placeholder="Color y grosor. Ej: chino 1.0 mm negro" aria-label="Hilo" autocomplete="off"></div>
+        </details>
+        <details class="arma-fila" name="arma-fila" data-arma-fila="arma-balines">
+          <summary><span class="arma-fila__nombre">Balines</span><span class="arma-fila__valor" data-vacio="Escribir">Escribir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></summary>
+          <div class="arma-fila__campo"><input id="arma-balines" class="campo" type="text" name="arma-balines" placeholder="Ej: diamantados de 6 mm" aria-label="Balines" autocomplete="off"></div>
+        </details>
+        <details class="arma-fila" name="arma-fila" data-arma-fila="arma-herraje">
+          <summary><span class="arma-fila__nombre">Herraje o dije</span><span class="arma-fila__valor" data-vacio="Escribir">Escribir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></summary>
+          <div class="arma-fila__campo"><input id="arma-herraje" class="campo" type="text" name="arma-herraje" placeholder="Ej: Guadalupe" aria-label="Herraje o dije" autocomplete="off"></div>
+        </details>
+        <details class="arma-fila" name="arma-fila" data-arma-fila="arma-notas">
+          <summary><span class="arma-fila__nombre">¿Algo más?</span><span class="arma-fila__valor" data-vacio="Escribir">Escribir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></summary>
+          <div class="arma-fila__campo"><textarea id="arma-notas" class="campo campo--texto" name="arma-notas" rows="3" aria-label="¿Algo más?" placeholder="Cantidad de balines, combinación de colores, si es para regalo…"></textarea></div>
+        </details>
+        <details class="arma-fila" name="arma-fila" data-arma-fila="arma-ciudad">
+          <summary><span class="arma-fila__nombre">Ciudad de entrega</span><span class="arma-fila__valor" data-vacio="Elegir">Elegir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></summary>
+          <div class="arma-fila__campo">
   <div class="ciudad">
     <label class="etiqueta-campo" for="arma-ciudad">Ciudad de entrega</label>
     <select id="arma-ciudad" class="campo" data-ciudad></select>
     <input class="campo" data-ciudad-otra type="text" placeholder="Escribe tu ciudad" aria-label="Escribe tu ciudad" hidden>
     <p class="error" hidden>Elige tu ciudad para enviar el pedido.</p>
     <p class="envio-insignia" hidden></p>
-  </div>
+  </div></div>
+        </details>
+      </div>
       <p class="error" data-arma-error hidden>Cuéntanos al menos una cosa de tu pulsera para enviarla.</p>
       <button class="btn btn--oscuro btn--bloque" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>Enviar por WhatsApp</button>
       <p class="nota">Se abre WhatsApp con tu pedido ya escrito; solo tienes que enviarlo.</p>
@@ -205,7 +210,7 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/assets/config.js?v=dc0149f5"></script>
-<script src="/assets/app.js?v=dc0149f5" defer></script>
+<script src="/assets/config.js?v=611babbf"></script>
+<script src="/assets/app.js?v=611babbf" defer></script>
 </body>
 </html>

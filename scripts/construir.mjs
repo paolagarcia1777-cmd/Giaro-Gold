@@ -656,11 +656,14 @@ const NOMBRES_ARMA = { 58: "Balines y herrajes disponibles", 59: "Herrajes dispo
 const numPagina = (img) => Number((img.match(/pagina-(\d+)/) || [])[1]);
 const ocultasArma = new Set(ajustes.arma_tu_pulsera?.ocultar_paginas || []);
 const opcionesArma = paginasArma.filter((img) => !ocultasArma.has(numPagina(img)));
-const campoArma = (id, etiqueta, ayuda, extra = "") => `
-      <div class="arma-form__campo">
-        <label class="etiqueta-campo" for="${id}">${etiqueta}</label>
-        <input id="${id}" class="campo" type="text" name="${id}" placeholder="${ayuda}" autocomplete="off"${extra}>
-      </div>`;
+// Cada opción es una fila que se despliega (una a la vez) y muestra a la derecha lo que la persona eligió.
+const filaArma = (id, nombre, vacio, contenido) => `
+        <details class="arma-fila" name="arma-fila" data-arma-fila="${id}">
+          <summary><span class="arma-fila__nombre">${nombre}</span><span class="arma-fila__valor" data-vacio="${vacio}">${vacio}</span>${IC.abajo}</summary>
+          <div class="arma-fila__campo">${contenido}</div>
+        </details>`;
+const textoArma = (id, nombre, ayuda) => filaArma(id, nombre, "Escribir",
+  `<input id="${id}" class="campo" type="text" name="${id}" placeholder="${ayuda}" aria-label="${nombre}" autocomplete="off">`);
 escribir("/arma-tu-pulsera", layout({
   titulo: "Arma tu pulsera",
   ruta: "/arma-tu-pulsera/",
@@ -675,20 +678,14 @@ escribir("/arma-tu-pulsera", layout({
       <p class="nota">Toca una imagen para verla en grande.</p>
     </section>` : ""}
     <form class="arma-form" id="tu-pulsera" data-arma novalidate>
-      <h2 class="arma-form__titulo">Tu pulsera</h2>
-      <div class="arma-form__campo">
-        <div class="campo-cab"><label class="etiqueta-campo" for="arma-talla">Talla</label>${botonGuia}</div>
-        <select id="arma-talla" class="campo" name="arma-talla">
-          <option value="">Elige la talla…</option>
-          ${TALLAS.map(([t, cm]) => `<option value="${t} (${cm})">${t} · ${cm}</option>`).join("")}
-          <option value="No sé mi talla">No sé mi talla</option>
-        </select>
-      </div>${campoArma("arma-hilo", "Hilo (color y grosor)", "Ej: hilo chino 1.0 mm negro")}${campoArma("arma-balines", "Balines", "Ej: diamantados de 6 mm")}${campoArma("arma-herraje", "Herraje o dije", "Ej: Guadalupe")}
-      <div class="arma-form__campo">
-        <label class="etiqueta-campo" for="arma-notas">¿Algo más?</label>
-        <textarea id="arma-notas" class="campo campo--texto" name="arma-notas" rows="4" placeholder="Cuéntanos todo lo que quieres: cantidad de balines, combinación de colores, si es para regalo…"></textarea>
+      <div class="arma-form__cabeza"><h2 class="arma-form__titulo">Tu pulsera</h2><p class="nota">Toca cada opción para llenarla.</p></div>
+      <div class="arma-filas">${filaArma("arma-talla", "Talla", "Elegir", `
+            <div class="arma-tallas" role="radiogroup" aria-label="Talla">
+              ${[...TALLAS, ["No sé mi talla", ""]].map(([t, cm]) => `<label><input type="radio" name="arma-talla" value="${cm ? `${t} (${cm})` : t}"><span>${t}${cm ? `<small>${cm}</small>` : ""}</span></label>`).join("")}
+            </div>
+            ${botonGuia}`)}${textoArma("arma-hilo", "Hilo", "Color y grosor. Ej: chino 1.0 mm negro")}${textoArma("arma-balines", "Balines", "Ej: diamantados de 6 mm")}${textoArma("arma-herraje", "Herraje o dije", "Ej: Guadalupe")}${filaArma("arma-notas", "¿Algo más?", "Escribir",
+    `<textarea id="arma-notas" class="campo campo--texto" name="arma-notas" rows="3" aria-label="¿Algo más?" placeholder="Cantidad de balines, combinación de colores, si es para regalo…"></textarea>`)}${filaArma("arma-ciudad", "Ciudad de entrega", "Elegir", bloqueCiudad("arma-ciudad"))}
       </div>
-      ${bloqueCiudad("arma-ciudad")}
       <p class="error" data-arma-error hidden>Cuéntanos al menos una cosa de tu pulsera para enviarla.</p>
       <button class="btn btn--oscuro btn--bloque" type="submit">${IC.wa}Enviar por WhatsApp</button>
       <p class="nota">Se abre WhatsApp con tu pedido ya escrito; solo tienes que enviarlo.</p>
