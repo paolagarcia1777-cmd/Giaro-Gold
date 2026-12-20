@@ -22,7 +22,8 @@ const LOGO = ruta("fuentes", "logo-giaro-gold.png");
 if (!fs.existsSync(LOGO)) { console.error("Falta el logo en fuentes/logo-giaro-gold.png"); process.exit(1); }
 
 const URL = N.url_sitio.replace(/\/$/, "");
-const GRATIS = N.ciudades_envio_gratis.join(" y ");
+const SEDE = N.ciudades_atencion.join(" y ");
+const ENVIO_GRATIS = `Envío gratis ${N.zona_envio_gratis}`; // corto, sin nombrar cada municipio (la lista completa sale al elegir la ciudad)
 
 const COL = {
   propio: {
@@ -229,10 +230,10 @@ const bloqueCiudad = (id) => `
     <p class="envio-insignia" hidden></p>
   </div>`;
 
-const FRANJA = ["Joyas en oro laminado 18k", `Envío gratis a ${GRATIS}`, "Pide fácil por WhatsApp"];
+const FRANJA = ["Joyas en oro laminado 18k", ENVIO_GRATIS, "Pide fácil por WhatsApp"];
 
 function layout({ titulo, descripcion, ruta: rutaPagina, imagen = null, contenido, tipoOG = "website", extraHead = "", activo = rutaPagina, productosPagina = null }) {
-  const tituloCompleto = rutaPagina === "/" ? `${N.marca} · Joyería en oro laminado 18k en ${GRATIS}` : `${titulo} · ${N.marca}`;
+  const tituloCompleto = rutaPagina === "/" ? `${N.marca} · Joyería en oro laminado 18k en ${SEDE}` : `${titulo} · ${N.marca}`;
   const canonica = URL + rutaPagina;
   const og = imagen ? { src: imagen, ancho: 800, alto: 800 } : OG_SITIO;
   const redes = [
@@ -309,8 +310,9 @@ ${contenido}
     <div class="pie__redes">${redes}</div>
   </div>
   <div class="pie__pago"><h2 class="pie__titulo">Medios de pago</h2><p class="pagos"><img src="/img/pagos/nequi.webp" alt="Nequi" title="Nequi" width="30" height="30" loading="lazy"><img src="/img/pagos/daviplata.webp" alt="Daviplata" title="Daviplata" width="30" height="30" loading="lazy"></p></div>
-  <div class="pie__legal"><p>© ${new Date().getFullYear()} ${esc(N.marca)} · Tienda virtual desde ${N.desde}</p><p>Las fotos son de referencia; confirmamos disponibilidad por WhatsApp.</p></div>
+  <p class="pie__nota">Las fotos son de referencia; confirmamos disponibilidad por WhatsApp.</p>
   </div>
+  <p class="pie__barra" data-pie-barra>© ${new Date().getFullYear()} ${esc(N.marca)} · Tienda virtual desde ${N.desde}</p>
 </footer>
 
 <a class="wa-flotante" href="${enlaceWA(`Hola ${N.marca}, vengo de la página web y quiero más información.`)}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${IC.wa}</a>
@@ -410,7 +412,7 @@ const DIBUJO_LAMINADO = `<figure class="laminado__dibujo">
 escribir("/", layout({
   titulo: "Inicio",
   ruta: "/",
-  descripcion: `Tejidos y joyas en oro laminado 18k. Envío gratis a ${GRATIS}. Pide fácil por WhatsApp.`,
+  descripcion: `Tejidos y joyas en oro laminado 18k. ${ENVIO_GRATIS}. Pide fácil por WhatsApp.`,
   extraHead: `${joyasCarrusel[0] ? `<link rel="preload" as="image" href="/${esc(joyasCarrusel[0].miniatura)}" imagesrcset="/${esc(joyasCarrusel[0].miniatura)} 600w, /${esc(joyasCarrusel[0].imagenes[0])} 1000w" imagesizes="${TAM_CARRUSEL}">` : ""}
 <script type="application/ld+json">${jsonSeguro({
     "@context": "https://schema.org", "@type": "JewelryStore", name: N.marca, foundingDate: String(N.desde), url: URL, image: URL + OG_SITIO.src, logo: `${URL}/apple-touch-icon.png`,
@@ -489,8 +491,8 @@ function paginaListado(tipo, cat = null) {
     ruta: rutaPagina,
     activo: c.ruta,
     descripcion: cat
-      ? `${cat.nombre} en oro laminado 18k · ${c.nombre}. ${c.entrega}. Envío gratis a ${GRATIS}. Pide por WhatsApp.`
-      : `${c.descripcion} ${c.entrega}. Envío gratis a ${GRATIS}.`,
+      ? `${cat.nombre} en oro laminado 18k · ${c.nombre}. ${c.entrega}. ${ENVIO_GRATIS}. Pide por WhatsApp.`
+      : `${c.descripcion} ${c.entrega}. ${ENVIO_GRATIS}.`,
     productosPagina: lista.slice(0, POR_PAGINA),
     contenido: `
 <div class="contenedor listado" id="listado" data-tipo="${tipo}" data-cat="${esc(cat?.nombre || "")}">
@@ -577,7 +579,7 @@ for (const p of productos) {
     ...deTipo(p.tipo).filter((x) => x.id !== p.id && x.categoria !== p.categoria && x.disponible),
   ].slice(0, 4);
   const descripcionLD = p.descripcion || (esPropio ? `${p.nombre} tejida a mano por ${N.marca}.` : `${p.nombre} en oro laminado 18k.`);
-  const metaDesc = recortar(`${p.nombre} (Ref. ${p.referencia}) · ${cop(p.precio_venta)}. ${c.sello}. Envío gratis a ${GRATIS}. Pide por WhatsApp.`, 160);
+  const metaDesc = recortar(`${p.nombre} (Ref. ${p.referencia}) · ${cop(p.precio_venta)}. ${c.sello}. ${ENVIO_GRATIS}. Pide por WhatsApp.`, 160);
   const ld = {
     "@context": "https://schema.org", "@type": "Product", name: p.nombre, sku: p.referencia, category: p.categoria,
     image: p.imagenes.map((i) => `${URL}/${i}`), description: descripcionLD, brand: { "@type": "Brand", name: N.marca },
@@ -631,7 +633,7 @@ for (const p of productos) {
       </div>
       <div class="acordeon">
         ${p.descripcion ? `<details open><summary>Descripción</summary><div class="acordeon__contenido"><p class="producto__desc">${esc(p.descripcion)}</p></div></details>` : ""}
-        <details><summary>Envío y pago</summary><div class="acordeon__contenido"><p>Envío gratis a ${esc(GRATIS)}. Para otras ciudades coordinamos el envío contigo por WhatsApp. ${esPropio ? `Tejida a mano por ${esc(N.marca)}. ${esc(N.tiempo_envio)}` : `Tiempo de entrega de ${esc(N.entrega_encargo_dias)}; te confirmamos la fecha por WhatsApp.`} Pagas por Nequi o Daviplata.</p></div></details>
+        <details><summary>Envío y pago</summary><div class="acordeon__contenido"><p>${esc(ENVIO_GRATIS)}. Para otras ciudades coordinamos el envío contigo por WhatsApp. ${esPropio ? `Tejida a mano por ${esc(N.marca)}. ${esc(N.tiempo_envio)}` : `Tiempo de entrega de ${esc(N.entrega_encargo_dias)}; te confirmamos la fecha por WhatsApp.`} Pagas por Nequi o Daviplata.</p></div></details>
         <details><summary>Garantía y cuidado</summary><div class="acordeon__contenido"><p>Evita el contacto con perfumes, cremas, agua de piscina o de mar. Límpiala con un paño suave y guárdala por separado. <a href="/envios-y-garantia/">Ver garantía y cuidados</a>.</p></div></details>
       </div>
     </div>
@@ -657,7 +659,7 @@ escribir("/como-comprar", layout({
   <div class="contenedor">
     <ol class="pasos">
       <li><h2>Elige tus joyas</h2><p>Explora <a href="${COL.propio.ruta}">${COL.propio.nombre}</a> y <a href="${COL.encargo.ruta}">${COL.encargo.nombre}</a>. Puedes pedir una sola joya o agregar varias a tu pedido.</p></li>
-      <li><h2>Indica tu ciudad</h2><p>Si es ${esc(N.ciudades_envio_gratis.join(" o "))}, el envío es gratis. Para otras ciudades coordinamos el envío contigo.</p></li>
+      <li><h2>Indica tu ciudad</h2><p>El envío es gratis ${esc(N.zona_envio_gratis)}. Para otras ciudades lo coordinamos contigo.</p></li>
       <li><h2>Envíanos el pedido</h2><p>El mensaje de WhatsApp se escribe solo, con el nombre, la referencia y el precio de cada joya.</p></li>
       <li><h2>Confirma y paga</h2><p>Te confirmamos disponibilidad y te enviamos los datos de pago (Nequi o Daviplata). Luego nos envías tus datos de contacto.</p></li>
       <li><h2>Recibe tu joya</h2><p>Tejidos: ${esc(N.tiempo_envio.toLowerCase())} Joyas: tiempo de entrega de ${esc(N.entrega_encargo_dias)}.</p></li>
@@ -719,7 +721,7 @@ const listasArma = ajustes.arma_tu_pulsera?.listas || {};
 escribir("/arma-tu-pulsera", layout({
   titulo: "Arma tu pulsera",
   ruta: "/arma-tu-pulsera/",
-  descripcion: `Arma tu pulsera tejida en oro laminado 18k: elige balines, herrajes, hilo y talla, y envíanos tu pedido por WhatsApp. Envío gratis a ${GRATIS}.`,
+  descripcion: `Arma tu pulsera tejida en oro laminado 18k: elige balines, herrajes, hilo y talla, y envíanos tu pedido por WhatsApp. ${ENVIO_GRATIS}.`,
   contenido: `
 <div class="contenedor arma-pagina">
   <h1 class="titulo-lineas titulo-lineas--izq">Arma tu pulsera</h1>
@@ -752,14 +754,14 @@ ${guiaTallas(["pulsera"])}`,
 escribir("/envios-y-garantia", layout({
   titulo: "Envíos y garantía",
   ruta: "/envios-y-garantia/",
-  descripcion: `Envío gratis a ${GRATIS}. Garantía y cuidados para que tus joyas en oro laminado 18k duren más.`,
+  descripcion: `${ENVIO_GRATIS}. Garantía y cuidados para que tus joyas en oro laminado 18k duren más.`,
   contenido: paginaSimple("Envíos y garantía", "Todo lo que necesitas saber para recibir y cuidar tus joyas.", `
 <section class="seccion seccion--corta">
   <div class="contenedor tres-columnas">
     <div class="caja"><span class="icono-caja">${IC.camion}</span><h2>Envíos</h2>
       <ul class="lista-fina">
-        <li><strong>Gratis</strong> a ${esc(GRATIS)}.</li>
-        <li><strong>Otras ciudades:</strong> ${esc(N.mensaje_otras_ciudades.toLowerCase())}.</li>
+        <li><strong>Gratis</strong> ${esc(N.zona_envio_gratis)}, incluidos los municipios de la ruta, como Acacías y Guamal.</li>
+        <li><strong>Otras ciudades:</strong> ${esc(N.mensaje_otras_ciudades.charAt(0).toLowerCase() + N.mensaje_otras_ciudades.slice(1))}.</li>
         <li><strong>${COL.propio.nombre}:</strong> ${esc(N.entrega_inmediata.toLowerCase())}. ${esc(N.tiempo_envio)}</li>
         <li><strong>${COL.encargo.nombre}:</strong> tiempo de entrega de ${esc(N.entrega_encargo_dias)}.</li>
       </ul>
@@ -771,9 +773,10 @@ escribir("/envios-y-garantia", layout({
     </div>
     <div class="caja"><span class="icono-caja">${IC.destello}</span><h2>Cuidado del oro laminado</h2>
       <ul class="lista-fina">
+        <li><strong>Te obsequiamos un paño</strong> para la limpieza de tus joyas.</li>
         <li>Aplica perfumes, cremas y lociones antes de ponerte tus joyas.</li>
         <li>Quítatelas para bañarte, ir a la piscina o al mar y hacer ejercicio.</li>
-        <li>Límpialas con un paño suave y seco después de usarlas.</li>
+        <li>Límpialas con el paño, siempre seco, después de usarlas.</li>
         <li>Guárdalas por separado, en una bolsita o un joyero.</li>
         <li>No uses químicos, cepillos ni polvos abrasivos.</li>
       </ul>
@@ -786,8 +789,8 @@ escribir("/envios-y-garantia", layout({
 escribir("/contacto", layout({
   titulo: "Contacto",
   ruta: "/contacto/",
-  descripcion: `Escríbenos por WhatsApp o síguenos en redes. ${N.marca}: joyería en oro laminado 18k en ${GRATIS}.`,
-  contenido: paginaSimple("Contacto", `Atendemos en ${esc(GRATIS)} (Meta) y enviamos a toda Colombia.`, `
+  descripcion: `Escríbenos por WhatsApp o síguenos en redes. ${N.marca}: joyería en oro laminado 18k en ${SEDE}.`,
+  contenido: paginaSimple("Contacto", `Atendemos en ${esc(SEDE)} (Meta) y enviamos a toda Colombia.`, `
 <section class="seccion seccion--corta">
   <div class="contenedor tres-columnas">
     <a class="caja caja--enlace" href="${enlaceWA(`Hola ${N.marca}, quiero hacer una consulta.`)}" target="_blank" rel="noopener"><span class="icono-caja">${IC.wa}</span><h2>WhatsApp</h2><p>${esc(telefonoVisible)}</p><span class="enlace-flecha">Escribir ${IC.flecha}</span></a>

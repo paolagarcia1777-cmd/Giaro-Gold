@@ -647,6 +647,13 @@
     });
   }
 
+  /* ---------- Botón flotante: sube un poco cuando aparece la franja negra del final, para no taparla ---------- */
+  function iniciarFlotante() {
+    const barra = $("[data-pie-barra]"), boton = $(".wa-flotante");
+    if (!barra || !boton || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(([e]) => boton.classList.toggle("wa-flotante--arriba", e.isIntersecting)).observe(barra);
+  }
+
   /* ---------- Arma tu pulsera: el formulario se envía como un solo mensaje de WhatsApp ---------- */
   function iniciarArma() {
     const form = $("[data-arma]");
@@ -806,6 +813,7 @@
   centrarChipActual();
   iniciarCarruseles();
   iniciarCabeceraInteligente();
+  iniciarFlotante();
   iniciarArma();
   iniciarGuiaTallas();
   iniciarFicha();

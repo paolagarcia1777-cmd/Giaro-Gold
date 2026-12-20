@@ -444,7 +444,7 @@ select.campo { padding-right: 40px; background-image: url("data:image/svg+xml,%3
 .toast { position: fixed; left: 50%; bottom: 100px; z-index: 80; padding: 12px 22px; background: var(--tinta); color: #fff; font-size: .76rem; letter-spacing: .06em; opacity: 0; pointer-events: none; transform: translate(-50%, 16px); transition: opacity var(--t), transform var(--t); }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 /* Verde original de WhatsApp para que se reconozca al instante */
-.wa-flotante { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 50; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 10px 26px rgba(23, 20, 15, .3); transition: transform var(--t), background var(--t); }
+.wa-flotante { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 50; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 10px 26px rgba(23, 20, 15, .3); transition: transform var(--t), background var(--t), margin var(--t); }
 .wa-flotante:hover { background: #1ebe5a; transform: translateY(-2px); }
 .wa-flotante svg { width: 30px; height: 30px; }
 @media (max-width: 899px) { .wa-flotante--escondido { opacity: 0; visibility: hidden; pointer-events: none; } }
@@ -547,7 +547,7 @@ select.campo { padding-right: 40px; background-image: url("data:image/svg+xml,%3
 .arma img { width: 100%; height: auto; border: 1px solid var(--linea); }
 
 /* ---------- pie (fondo claro, letra negra) ---------- */
-.pie { background: var(--crema); color: var(--texto); border-top: 1px solid var(--linea); padding: 36px 0 88px; font-size: .86rem; font-weight: 400; text-align: center; }
+.pie { background: var(--crema); color: var(--texto); border-top: 1px solid var(--linea); padding-top: 36px; font-size: .86rem; font-weight: 400; text-align: center; }
 .pie a { text-decoration: none; }
 .pie a:hover { color: var(--oro-osc); }
 /* Todo centrado: logo, redes debajo, medios de pago y el texto final */
@@ -561,6 +561,8 @@ select.campo { padding-right: 40px; background-image: url("data:image/svg+xml,%3
 .pie__titulo { margin: 0; font-family: var(--titulo); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta); }
 .pagos { display: flex; justify-content: center; gap: 8px; margin: 10px 0 0; }
 .pagos img { width: 30px; height: 30px; border-radius: 8px; }
-.pie__legal { margin-top: 24px; font-size: .74rem; color: var(--suave); }
-.pie__legal p { margin: 4px 0 0; }
-@media (min-width: 760px) { .pie { padding-bottom: 40px; } }
+.pie__nota { margin: 24px 0 0; font-size: .74rem; color: var(--suave); }
+.pie__barra { margin: 88px 0 0; padding: 13px var(--margen) calc(13px + env(safe-area-inset-bottom)); background: #111; color: #fff; font-size: .74rem; font-weight: 500; }
+@media (min-width: 760px) { .pie__barra { margin-top: 36px; } }
+/* En celular el botón de WhatsApp sube un poco para no tapar la franja negra */
+@media (max-width: 759px) { .wa-flotante--arriba { margin-bottom: 46px; } }
