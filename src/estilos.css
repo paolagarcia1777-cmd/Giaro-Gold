@@ -453,13 +453,23 @@ select.campo { padding-right: 40px; background-image: url("data:image/svg+xml,%3
 @media (max-width: 899px) { .wa-flotante--escondido { opacity: 0; visibility: hidden; pointer-events: none; } }
 
 /* ---------- páginas de contenido ---------- */
-.pasos { counter-reset: paso; display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
-@media (min-width: 760px) { .pasos { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
-@media (min-width: 1100px) { .pasos { grid-template-columns: repeat(5, 1fr); } }
-.pasos li { counter-increment: paso; padding: 26px 22px; border: 1px solid var(--linea); background: var(--blanco); }
-.pasos li::before { content: counter(paso, decimal-leading-zero); display: block; margin-bottom: 12px; font-family: var(--titulo); font-size: 1.9rem; line-height: 1; color: var(--oro); }
-.pasos h2 { font-size: 1.02rem; letter-spacing: .06em; color: var(--oliva); margin-bottom: .5em; }
-.pasos p { margin: 0; color: var(--suave); font-size: .88rem; font-weight: 400; }
+.pasos { counter-reset: paso; display: grid; max-width: 800px; margin: 0 auto 36px; padding: 0; border: 1px solid var(--linea); list-style: none; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; padding: 13px 16px 13px 14px; }
+.pasos li + li { border-top: 1px solid var(--linea); }
+.pasos li::before { content: counter(paso); grid-row: 1 / 3; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--marfil); font-size: .95rem; font-weight: 600; color: var(--oro-osc); }
+.pasos h2 { margin: 0 0 3px; font-size: 1rem; font-weight: 600; line-height: 1.3; letter-spacing: .03em; color: var(--oliva); }
+.pasos p { margin: 0; color: var(--suave); font-size: .88rem; font-weight: 400; line-height: 1.5; }
+@media (min-width: 1100px) {
+  .pasos { grid-template-columns: repeat(5, 1fr); max-width: none; margin-bottom: 44px; }
+  .pasos li { grid-template-rows: minmax(40px, auto) 1fr; align-items: center; gap: 8px 10px; padding: 18px 16px; }
+  .pasos li + li { border-top: 0; border-left: 1px solid var(--linea); }
+  .pasos li::before { grid-row: auto; }
+  .pasos h2 { margin: 0; font-size: .95rem; }
+  .pasos p { grid-column: 1 / -1; align-self: start; }
+}
+.seccion.seccion--crema { padding: 28px 0 34px; }
+.seccion--crema .banda h2 { margin: .35em 0 .3em; }
+.seccion--crema .banda p { margin-bottom: 18px; font-size: .92rem; }
 /* Envíos y garantía: en el celular se abre y se cierra cada tema; en el computador van los tres en fila */
 .infos { display: grid; padding-bottom: 36px; }
 .info { border: 1px solid var(--linea); scroll-margin-top: 240px; }

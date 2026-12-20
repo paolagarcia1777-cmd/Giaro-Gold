@@ -666,8 +666,7 @@ escribir("/como-comprar", layout({
   ruta: "/como-comprar/",
   descripcion: `Así compras en ${N.marca}: elige tus joyas, indica tu ciudad y envíanos el pedido por WhatsApp. Pago por Nequi o Daviplata.`,
   contenido: paginaSimple("Cómo comprar", "Tu pedido llega por WhatsApp con todos los datos. Nosotras te confirmamos todo personalmente.", `
-<section class="seccion seccion--corta">
-  <div class="contenedor">
+<section class="contenedor">
     <ol class="pasos">
       <li><h2>Elige tus joyas</h2><p>Explora <a href="${COL.propio.ruta}">${COL.propio.nombre}</a> y <a href="${COL.encargo.ruta}">${COL.encargo.nombre}</a>. Puedes pedir una sola joya o agregar varias a tu pedido.</p></li>
       <li><h2>Indica tu ciudad</h2><p>El envío es gratis ${esc(N.zona_envio_gratis)}. Para otras ciudades lo coordinamos contigo.</p></li>
@@ -675,14 +674,13 @@ escribir("/como-comprar", layout({
       <li><h2>Confirma y paga</h2><p>Te confirmamos disponibilidad y te enviamos los datos de pago (Nequi o Daviplata). Luego nos envías tus datos de contacto.</p></li>
       <li><h2>Recibe tu joya</h2><p>Tejidos: ${esc(N.tiempo_envio.toLowerCase())} Joyas: tiempo de entrega de ${esc(N.entrega_encargo_dias)}.</p></li>
     </ol>
-  </div>
 </section>
 <section class="seccion seccion--crema" id="arma-tu-pulsera">
   <div class="contenedor banda">
     <span class="kicker kicker--centro">Personaliza</span>
     <h2>Arma tu pulsera</h2>
     <p>Mira los balines, herrajes, hilos y tallas disponibles, elige cómo la quieres y envíanos todo por WhatsApp en un solo mensaje.</p>
-    <div class="banda__acciones"><a class="btn btn--oscuro" href="/arma-tu-pulsera/">Arma tu pulsera</a></div>
+    <div class="banda__acciones"><a class="btn btn--oscuro" href="/arma-tu-pulsera/">Ver opciones</a></div>
   </div>
 </section>`),
 }));
