@@ -729,7 +729,7 @@ escribir("/arma-tu-pulsera", layout({
   <p class="arma-pagina__intro">Toca las fotos de lo que quieres para tu pulsera y envíanos todo por WhatsApp en un solo mensaje. Te respondemos con el precio y el tiempo de entrega.</p>
   <form class="arma-form" id="tu-pulsera" data-arma novalidate>
     <div class="arma-bloque" data-arma-bloque>
-      <div class="arma-form__cabeza"><h2 class="arma-form__titulo">Materiales</h2><p class="nota">Puedes marcar varias opciones. Las fotos son de referencia.</p></div>
+      <div class="arma-form__cabeza"><h2 class="arma-form__titulo">Materiales</h2><p class="nota">Puedes marcar varias opciones.</p></div>
       <div class="arma-filas">${listaArma("arma-hilo", "Hilo", listasArma.Hilo, true)}${listaArma("arma-balines", "Balines", listasArma.Balines)}${listaArma("arma-neoprenos", "Neoprenos", listasArma.Neoprenos)}${listaArma("arma-herraje", "Herraje", listasArma.Herraje)}
       </div>
     </div>
