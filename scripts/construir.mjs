@@ -430,7 +430,7 @@ escribir("/", layout({
   })}</script>`,
   contenido: `${NAVIDAD ? `
 <section class="saludo" data-saludo aria-labelledby="t-saludo">
-  <div class="saludo__texto"><h2 id="t-saludo">Feliz Navidad</h2><p data-enero="Regala una joya en oro laminado 18k.">Este diciembre, regala una joya en oro laminado 18k.</p><a href="${COL.encargo.ruta}">Ver joyas</a></div>
+  <div class="saludo__texto"><h2 id="t-saludo">Feliz Navidad</h2><p data-enero="Regala nuestros tejidos de entrega inmediata.">Este diciembre, regala nuestros tejidos de entrega inmediata.</p><a href="${COL.propio.ruta}">Ver tejidos</a></div>
 </section>` : ""}
 <section class="carrusel" aria-roledescription="carrusel" aria-label="Joyas hechas a mano" data-carrusel data-carrusel-auto>
   <h1 class="oculto">${esc(N.marca)} · Joyas en oro laminado 18k tejidas a mano</h1>
