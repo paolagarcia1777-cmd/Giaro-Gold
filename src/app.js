@@ -652,7 +652,7 @@
     const form = $("[data-arma]");
     if (!form) return;
     const error = $("[data-arma-error]", form);
-    const CAMPOS = [["arma-talla", "Talla"], ["arma-hilo", "Hilo"], ["arma-balines", "Balines"], ["arma-neoprenos", "Neoprenos"], ["arma-herraje", "Herraje"], ["arma-notas", "Detalles"]];
+    const CAMPOS = [["arma-hilo", "Hilo"], ["arma-balines", "Balines"], ["arma-neoprenos", "Neoprenos"], ["arma-herraje", "Herraje"], ["arma-talla", "Talla"], ["arma-notas", "Detalles"]];
     const fila = (id) => $(`[data-arma-fila="${id}"]`, form);
     // Lo marcado en una lista, por grupos: "Chino 1.0 mm negro y rojo · Chino 1.5 mm negro"
     const enLista = (v) => (v.length > 1 ? `${v.slice(0, -1).join(", ")} y ${v[v.length - 1]}` : v[0]);
@@ -682,8 +682,12 @@
       $$("[data-arma-grupo]", f).forEach((g, i) => { g.hidden = i !== Number(b.dataset.armaPestana); });
     }));
     $$("[data-arma-fila]", form).forEach((f) => {
-      // Navegadores sin <details name>: igual se deja una sola fila abierta.
-      f.addEventListener("toggle", () => { if (f.open) $$("[data-arma-fila][open]", form).forEach((o) => { if (o !== f) o.open = false; }); });
+      // Una sola fila abierta a la vez (en computador, una por cada columna).
+      f.addEventListener("toggle", () => {
+        if (!f.open) return;
+        const zona = matchMedia("(min-width: 900px)").matches ? f.closest("[data-arma-bloque]") : form;
+        $$("[data-arma-fila][open]", zona).forEach((o) => { if (o !== f) o.open = false; });
+      });
       // Al desplegar una fila de escribir, el cursor queda listo en la casilla.
       $("summary", f).addEventListener("click", () => setTimeout(() => {
         if (f.open) $("textarea", f)?.focus({ preventScroll: true });
@@ -701,7 +705,7 @@
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const datos = CAMPOS.map(([id, nombre]) => [nombre, valorDe(id, true)]).filter(([, v]) => v);
-      if (!datos.length) { error.hidden = false; fila("arma-talla").open = true; return; }
+      if (!datos.length) { error.hidden = false; fila("arma-hilo").open = true; return; }
       if (!ciudadGuardada()) fila("arma-ciudad").open = true;
       const ciudad = exigirCiudad($(".ciudad", form));
       if (!ciudad) return;

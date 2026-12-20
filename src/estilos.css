@@ -461,13 +461,11 @@ select.campo { padding-right: 40px; background-image: url("data:image/svg+xml,%3
 .arma-pagina { padding-top: 18px; padding-bottom: 64px; }
 .arma-pagina .titulo-lineas { margin-bottom: 8px; }
 .arma-pagina__intro { max-width: 46em; margin: 0 0 24px; color: var(--suave); }
-.arma-pagina__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.arma-opciones__fila { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--margen); scrollbar-width: none; margin: 0 calc(var(--margen) * -1); padding: 0 var(--margen); }
-.arma-opciones__fila::-webkit-scrollbar { display: none; }
-.arma-opciones__item { scroll-snap-align: start; display: block; border: 1px solid var(--linea); }
-.arma-opciones__item img { width: 100%; height: auto; }
-.arma-opciones .nota { margin-top: 10px; text-align: left; }
-.arma-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; padding: 22px 18px; border: 1px solid var(--linea); background: var(--crema); }
+.arma-form { display: grid; grid-template-columns: minmax(0, 1fr); padding: 22px 18px; border: 1px solid var(--linea); background: var(--crema); }
+.arma-bloque { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
+/* En celular los dos bloques se ven como una sola lista */
+.arma-bloque--cierre .arma-form__titulo { display: none; }
+.arma-bloque--cierre .arma-filas { border-top: 0; }
 .arma-form__titulo { margin: 0; font-size: 1.05rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta); }
 .arma-form__cabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; }
 /* Opciones en filas que se despliegan; a la derecha queda lo elegido */
@@ -492,31 +490,44 @@ select.campo { padding-right: 40px; background-image: url("data:image/svg+xml,%3
 .arma-tallas small { font-size: .68rem; font-weight: 400; }
 .arma-tallas label:hover span { border-color: var(--oro); }
 .arma-tallas input:checked + span { border-color: var(--tinta); background: var(--tinta); color: #fff; }
-.arma-tallas input:focus-visible + span, .arma-chips input:focus-visible + span { outline: 2px solid var(--oro); outline-offset: 2px; }
-/* Listas para elegir: los grupos son pestañas y las opciones, botones que se marcan */
+.arma-tallas input:focus-visible + span, .arma-cuadros input:focus-visible + span { outline: 2px solid var(--oro); outline-offset: 2px; }
+/* Materiales: los grupos son pestañas y cada opción, un recuadro con su foto que se marca */
 .arma-pestanas { display: flex; margin-bottom: 10px; border-bottom: 1px solid var(--linea); }
 .arma-pestanas button { position: relative; flex: 1 1 auto; min-height: 40px; margin: 0 0 -1px; padding: 4px 4px 6px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--suave); font: inherit; font-size: .76rem; font-weight: 500; line-height: 1.3; cursor: pointer; transition: color var(--t), border-color var(--t); }
 .arma-pestanas small { display: block; font-size: .7rem; font-weight: 400; }
 .arma-pestanas button[aria-pressed="true"] { border-color: var(--oro); color: var(--tinta); font-weight: 600; }
 .arma-pestanas .marcada::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--oro); }
-.arma-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.arma-chips[hidden] { display: none; }
-.arma-chips label { position: relative; cursor: pointer; }
-.arma-chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.arma-chips span { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 12px; border: 1px solid var(--linea); background: var(--blanco); font-size: .8rem; font-weight: 500; line-height: 1.25; transition: border-color var(--t), background var(--t), color var(--t); }
-.arma-chips i { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .7); }
-.arma-chips--precio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.arma-chips--precio span { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; height: 100%; min-height: 48px; }
-.arma-chips small { font-size: .72rem; font-weight: 400; }
-.arma-chips label:hover span { border-color: var(--oro); }
-.arma-chips input:checked + span { border-color: var(--tinta); background: var(--tinta); color: #fff; }
+.arma-cuadros { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+.arma-cuadros--precio { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+.arma-cuadros[hidden] { display: none; }
+.arma-cuadros label { position: relative; cursor: pointer; }
+.arma-cuadros input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.arma-cuadros span { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 8px 4px 9px; border: 1px solid var(--linea); background: var(--blanco); color: var(--texto); font-size: .72rem; line-height: 1.25; text-align: center; transition: border-color var(--t), box-shadow var(--t); }
+.arma-cuadros img { max-width: 100%; height: 64px; margin-bottom: 6px; object-fit: contain; }
+.arma-cuadros i { width: 40px; height: 40px; margin: 12px 0 18px; border: 1px solid var(--linea); border-radius: 50%; background: var(--marfil); }
+.arma-cuadros b { font-weight: 500; }
+.arma-cuadros small { margin-top: 2px; font-size: .72rem; color: var(--suave); }
+.arma-cuadros label:hover span { border-color: var(--oro); }
+.arma-cuadros input:checked + span { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+.arma-cuadros input:checked + span b { font-weight: 600; }
+.arma-cuadros input:checked + span::after { content: ""; position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--tinta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat; }
+/* Fotos pequeñas que adelantan lo que hay en la fila cerrada */
+.arma-fila__fotos { display: flex; flex: none; }
+.arma-fila__fotos img { width: 32px; height: 32px; padding: 3px; border: 1px solid var(--linea); border-radius: 50%; background: var(--blanco); object-fit: cover; }
+.arma-fila__fotos img + img { margin-left: -8px; }
+.arma-fila[open] .arma-fila__fotos, .arma-fila.llena .arma-fila__fotos { display: none; }
 .campo--texto { min-height: 92px; padding: 12px 16px; line-height: 1.5; resize: vertical; font: inherit; font-size: 16px; }
 .arma-form .error { margin: 0; color: #a3392b; font-size: .82rem; }
 .arma-form .btn svg { width: 20px; height: 20px; }
 @media (min-width: 900px) {
-  .arma-pagina__cuerpo { grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr); gap: 40px; align-items: start; }
-  .arma-opciones__fila { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; overflow: visible; margin: 0; padding: 0; }
-  .arma-form { position: sticky; top: 24px; padding: 28px 26px; }
+  .arma-form { grid-template-columns: minmax(0, 1.5fr) minmax(320px, .8fr); gap: 28px; align-items: start; padding: 0; border: 0; background: none; }
+  .arma-bloque { padding: 26px; border: 1px solid var(--linea); background: var(--crema); }
+  .arma-bloque--cierre { position: sticky; top: 24px; }
+  .arma-bloque--cierre .arma-form__titulo { display: block; }
+  .arma-bloque--cierre .arma-filas { border-top: 1px solid var(--linea); }
+  .arma-cuadros { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 8px; }
+  .arma-cuadros--precio { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+  .arma-cuadros span { font-size: .78rem; }
 }
 .arma { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
 .arma img { width: 100%; height: auto; border: 1px solid var(--linea); }

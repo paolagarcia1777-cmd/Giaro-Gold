@@ -17,7 +17,6 @@ const CACHE_OG = ruta(".cache", "og");
 const N = leerJSON(ruta("config", "negocio.json"));
 const datos = leerJSON(ruta("data", "productos.json"));
 const ajustes = leerJSON(ruta("data", "ajustes.json"), {});
-const tejidosFuente = leerJSON(ruta("data", "fuente", "tejidos.json"), {});
 if (!datos) { console.error("Falta data/productos.json. Corre primero: npm run precios"); process.exit(1); }
 const LOGO = ruta("fuentes", "logo-giaro-gold.png");
 if (!fs.existsSync(LOGO)) { console.error("Falta el logo en fuentes/logo-giaro-gold.png"); process.exit(1); }
@@ -54,7 +53,8 @@ fs.mkdirSync(path.join(DIST, "assets"), { recursive: true });
 fs.cpSync(ruta("public"), DIST, {
   recursive: true,
   // las fotos originales no se publican: solo las versiones procesadas (img/v)
-  filter: (src) => !/[\\/]img[\\/](tejidos|encargo|fotos)([\\/]|$)/.test(src),
+  // (tampoco las páginas completas del catálogo: en Arma tu pulsera se muestra cada pieza suelta, de img/opciones)
+  filter: (src) => !/[\\/]img[\\/](tejidos|encargo|fotos|arma-tu-pulsera)([\\/]|$)/.test(src),
 });
 
 // ---------- logo: monograma, nombre, favicon e imagen para compartir ----------
@@ -618,7 +618,6 @@ ${guiaTallas(guia)}
 }
 
 // ================= CÓMO COMPRAR =================
-const paginasArma = (tejidosFuente.paginas_arma_tu_pulsera || []).filter((img) => fs.existsSync(path.join(DIST, img)));
 const paginaSimple = (titulo, texto, cuerpo) => `
 <div class="contenedor cabeza">${cabezaPagina({ titulo, sub: texto })}</div>
 ${cuerpo}`;
@@ -650,16 +649,11 @@ escribir("/como-comprar", layout({
 }));
 
 // ================= ARMA TU PULSERA =================
-// Opciones (imágenes del catálogo) + un formulario que arma el mensaje de WhatsApp con todo lo que pide el cliente.
-// Nombre de cada página de opciones del catálogo (por número de página del PDF), para describir la imagen
-const NOMBRES_ARMA = { 58: "Balines y herrajes disponibles", 59: "Herrajes disponibles", 61: "Neoprenos e hilos disponibles", 62: "Hilos y tabla de tallas" };
-const numPagina = (img) => Number((img.match(/pagina-(\d+)/) || [])[1]);
-const ocultasArma = new Set(ajustes.arma_tu_pulsera?.ocultar_paginas || []);
-const opcionesArma = paginasArma.filter((img) => !ocultasArma.has(numPagina(img)));
+// La foto de cada hilo, balín, neopreno y herraje en recuadros que se marcan + un formulario que arma el mensaje de WhatsApp con todo lo que pide el cliente.
 // Cada opción es una fila que se despliega (una a la vez) y muestra a la derecha lo que la persona eligió.
-const filaArma = (id, nombre, vacio, contenido) => `
-        <details class="arma-fila" name="arma-fila" data-arma-fila="${id}">
-          <summary><span class="arma-fila__nombre">${nombre}</span><span class="arma-fila__valor" data-vacio="${vacio}">${vacio}</span>${IC.abajo}</summary>
+const filaArma = (id, nombre, vacio, contenido, { fotos = [], abierta = false } = {}) => `
+        <details class="arma-fila" data-arma-fila="${id}"${abierta ? " open" : ""}>
+          <summary><span class="arma-fila__nombre">${nombre}</span><span class="arma-fila__valor" data-vacio="${vacio}">${vacio}</span>${fotos.length ? `<span class="arma-fila__fotos" aria-hidden="true">${fotos.map((f) => `<img src="${f}" alt="" width="32" height="32">`).join("")}</span>` : ""}${IC.abajo}</summary>
           <div class="arma-fila__campo">${contenido}</div>
         </details>`;
 // Listas para elegir (data/ajustes.json → arma_tu_pulsera.listas). Cada lista tiene grupos, que salen como pestañas, y se pueden marcar varias opciones.
@@ -668,21 +662,32 @@ const filaArma = (id, nombre, vacio, contenido) => `
 const coloresArma = ajustes.arma_tu_pulsera?.colores || {};
 const inicialArma = (t, mayuscula) => (mayuscula ? t.charAt(0).toUpperCase() : t.charAt(0).toLowerCase()) + t.slice(1);
 const pestanaArma = (grupo) => { const m = grupo.match(/^(.+?) ([\d.,]+ mm)$/); return m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(grupo); };
-function listaArma(id, nombre, grupos) {
+// La foto de cada opción es public/img/opciones/<lista>-<grupo>-<opción>.webp (scripts/extraer-opciones.mjs las saca del catálogo).
+const fotoArma = (...partes) => { const f = `img/opciones/${slug(partes.join(" "))}.webp`; return fs.existsSync(path.join(DIST, f)) ? f : null; };
+// Tres fotos pequeñas por fila, que adelantan lo que hay adentro cuando está cerrada.
+const MINIS_ARMA = {
+  Hilo: ["Chino 1.0 mm Celeste", "Chino 0.8 mm Rosado", "Chino 1.0 mm Rojo"],
+  Balines: ["Lisos 7 mm", "Fusco 6 mm", "Diamantados 8 mm"],
+  Neoprenos: ["Liso 8 mm Azul oscuro", "Liso 8 mm Rojo", "Rayado 8 mm Amarillo"],
+  Herraje: ["Van Cleef Van Cleef verde pequeño", "Santos San Miguel", "Otros Colombia (Goldfield)"],
+};
+function listaArma(id, nombre, grupos, abierta = false) {
   const entradas = Object.entries(grupos || {}).filter(([, ops]) => (Array.isArray(ops) ? ops : Object.keys(ops)).length);
   if (!entradas.length) return "";
+  const fotos = (MINIS_ARMA[nombre] || []).map((o) => fotoArma(nombre, o)).filter(Boolean).map((f) => "/" + f);
   const pestanas = entradas.length > 1 ? `
             <div class="arma-pestanas">${entradas.map(([g], i) => `<button type="button" aria-pressed="${i === 0}" data-arma-pestana="${i}">${pestanaArma(g)}</button>`).join("")}</div>` : "";
   return filaArma(id, nombre, "Elegir", `${pestanas}
             ${entradas.map(([g, ops], i) => {
     const conPrecio = !Array.isArray(ops);
-    const chips = (conPrecio ? Object.entries(ops) : ops.map((o) => [o, null])).map(([o, precio]) => {
+    const cuadros = (conPrecio ? Object.entries(ops) : ops.map((o) => [o, null])).map(([o, precio]) => {
       const visible = conPrecio && o.startsWith(g + " ") ? inicialArma(o.slice(g.length + 1), true) : o;
-      const color = !conPrecio && coloresArma[o];
-      return `<label><input type="checkbox" name="${id}" value="${esc(conPrecio ? o : inicialArma(o, false))}"${precio ? ` data-precio="${cop(precio)}"` : ""}><span>${color ? `<i style="background:${esc(color)}"></i>` : ""}${esc(visible)}${precio ? `<small>${cop(precio)}</small>` : ""}</span></label>`;
+      const foto = fotoArma(nombre, g, o);
+      const muestra = foto ? `<img src="/${foto}" alt="" width="${conPrecio ? 88 : 64}" height="64" loading="lazy">` : `<i${coloresArma[o] ? ` style="background:${esc(coloresArma[o])}"` : ""}></i>`;
+      return `<label><input type="checkbox" name="${id}" value="${esc(conPrecio ? o : inicialArma(o, false))}"${precio ? ` data-precio="${cop(precio)}"` : ""}><span>${muestra}<b>${esc(visible)}</b>${precio ? `<small>${cop(precio)}</small>` : ""}</span></label>`;
     }).join("");
-    return `<div class="arma-chips${conPrecio ? " arma-chips--precio" : ""}" role="group" aria-label="${esc(g)}" data-arma-grupo="${conPrecio ? "" : esc(g)}"${i ? " hidden" : ""}>${chips}</div>`;
-  }).join("")}`);
+    return `<div class="arma-cuadros${conPrecio ? " arma-cuadros--precio" : ""}" role="group" aria-label="${esc(g)}" data-arma-grupo="${conPrecio ? "" : esc(g)}"${i ? " hidden" : ""}>${cuadros}</div>`;
+  }).join("")}`, { fotos, abierta });
 }
 const listasArma = ajustes.arma_tu_pulsera?.listas || {};
 escribir("/arma-tu-pulsera", layout({
@@ -692,26 +697,27 @@ escribir("/arma-tu-pulsera", layout({
   contenido: `
 <div class="contenedor arma-pagina">
   <h1 class="titulo-lineas titulo-lineas--izq">Arma tu pulsera</h1>
-  <p class="arma-pagina__intro">Mira las opciones, elige cómo quieres tu pulsera y envíanos todo por WhatsApp en un solo mensaje. Te respondemos con el precio y el tiempo de entrega.</p>
-  <div class="arma-pagina__cuerpo">
-    ${opcionesArma.length ? `<section class="arma-opciones" aria-label="Opciones disponibles">
-      <div class="arma-opciones__fila">${opcionesArma.map((img, i) => `<a class="arma-opciones__item" href="/${img}" target="_blank" rel="noopener"><img src="/${img}" alt="${esc(NOMBRES_ARMA[numPagina(img)] || `Opciones disponibles ${i + 1}`)}" loading="${i < 2 ? "eager" : "lazy"}" width="1296" height="1620"></a>`).join("")}</div>
-      <p class="nota">Toca una imagen para verla en grande.</p>
-    </section>` : ""}
-    <form class="arma-form" id="tu-pulsera" data-arma novalidate>
-      <div class="arma-form__cabeza"><h2 class="arma-form__titulo">Tu pulsera</h2><p class="nota">Puedes marcar varias opciones.</p></div>
+  <p class="arma-pagina__intro">Toca las fotos de lo que quieres para tu pulsera y envíanos todo por WhatsApp en un solo mensaje. Te respondemos con el precio y el tiempo de entrega.</p>
+  <form class="arma-form" id="tu-pulsera" data-arma novalidate>
+    <div class="arma-bloque" data-arma-bloque>
+      <div class="arma-form__cabeza"><h2 class="arma-form__titulo">Materiales</h2><p class="nota">Puedes marcar varias opciones.</p></div>
+      <div class="arma-filas">${listaArma("arma-hilo", "Hilo", listasArma.Hilo, true)}${listaArma("arma-balines", "Balines", listasArma.Balines)}${listaArma("arma-neoprenos", "Neoprenos", listasArma.Neoprenos)}${listaArma("arma-herraje", "Herraje", listasArma.Herraje)}
+      </div>
+    </div>
+    <div class="arma-bloque arma-bloque--cierre" data-arma-bloque>
+      <h2 class="arma-form__titulo">Tu pedido</h2>
       <div class="arma-filas">${filaArma("arma-talla", "Talla", "Elegir", `
             <div class="arma-tallas" role="radiogroup" aria-label="Talla">
               ${[...TALLAS, ["No sé mi talla", ""]].map(([t, cm]) => `<label><input type="radio" name="arma-talla" value="${cm ? `${t} (${cm})` : t}"><span>${t}${cm ? `<small>${cm}</small>` : ""}</span></label>`).join("")}
             </div>
-            ${botonGuia}`)}${listaArma("arma-hilo", "Hilo", listasArma.Hilo)}${listaArma("arma-balines", "Balines", listasArma.Balines)}${listaArma("arma-neoprenos", "Neoprenos", listasArma.Neoprenos)}${listaArma("arma-herraje", "Herraje", listasArma.Herraje)}${filaArma("arma-notas", "¿Algo más?", "Escribir",
+            ${botonGuia}`)}${filaArma("arma-notas", "¿Algo más?", "Escribir",
     `<textarea id="arma-notas" class="campo campo--texto" name="arma-notas" rows="3" aria-label="¿Algo más?" placeholder="Cantidad de balines, si quieres un dije, si es para regalo…"></textarea>`)}${filaArma("arma-ciudad", "Ciudad de entrega", "Elegir", bloqueCiudad("arma-ciudad"))}
       </div>
       <p class="error" data-arma-error hidden>Cuéntanos al menos una cosa de tu pulsera para enviarla.</p>
       <button class="btn btn--oscuro btn--bloque" type="submit">${IC.wa}Enviar por WhatsApp</button>
       <p class="nota">Se abre WhatsApp con tu pedido ya escrito; solo tienes que enviarlo.</p>
-    </form>
-  </div>
+    </div>
+  </form>
 </div>
 ${guiaTallas(["pulsera"])}`,
 }));
