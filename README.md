@@ -65,7 +65,7 @@ npm run publicar -- "mensaje"   # construye, revisa y sube a GitHub (Cloudflare 
 
 ## Páginas
 
-- `/` Inicio: carrusel de fotos que se desliza, una fila de categorías (Tejidos y Joyas mezcladas) y Arma tu pulsera.
+- `/` Inicio: carrusel de fotos que se desliza, las categorías (Tejidos y Joyas mezcladas), Arma tu pulsera y qué es el oro laminado 18k.
 - `/tejidos/` (tus tejidos) y `/joyas/` (las del mayorista, por encargo): las dos colecciones, separadas, con filtro de precio y orden.
 - `/tejidos/pulseras/`, `/joyas/dijes/`… Una página propia para cada categoría.
 - `/catalogo/` Resultados del buscador (la lupa del encabezado), separados por colección.

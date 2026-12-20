@@ -306,7 +306,8 @@ ${contenido}
   <div class="contenedor">
   <div class="pie__fila">
     <a class="logo-enlace" href="/" aria-label="${esc(N.marca)}, inicio"><span class="logo logo--pie">${imgMarca("monograma.png", MARCA.monograma, "logo__mono")}${imgMarca("nombre.png", MARCA.nombre, "logo__nombre", esc(N.marca))}${MARCA.lema ? imgMarca("lema.png", MARCA.lema, "logo__lema", "Joyas en oro laminado 18k") : ""}</span></a>
-    <div class="pie__pago"><h2 class="pie__titulo">Medios de pago</h2><p>Nequi · Daviplata</p></div>
+    <div class="pie__pago"><h2 class="pie__titulo">Medios de pago</h2><p class="pagos"><img src="/img/pagos/nequi.webp" alt="Nequi" title="Nequi" width="40" height="40" loading="lazy"><img src="/img/pagos/daviplata.webp" alt="Daviplata" title="Daviplata" width="40" height="40" loading="lazy"></p></div>
+    <div class="pie__tienda"><h2 class="pie__titulo">Tienda virtual</h2><p>Desde ${N.desde}</p></div>
     <div class="pie__redes">${redes}</div>
   </div>
   <div class="pie__legal"><span>© ${new Date().getFullYear()} ${esc(N.marca)}</span><span>Las fotos son de referencia; confirmamos disponibilidad por WhatsApp.</span></div>
@@ -396,13 +397,24 @@ for (let i = 0; i < Math.max(CATEGORIAS.propio.length, catsJoyasInicio.length); 
 }
 const TAM_CARRUSEL = "(min-width: 1000px) 280px, (min-width: 640px) 38vw, 62vw";
 const TAM_CATS = "(min-width: 900px) 180px, 31vw";
+// Dibujo de un balín cortado por la mitad: el metal base por dentro y la capa de oro por fuera
+const DIBUJO_LAMINADO = `<figure class="laminado__dibujo">
+        <svg viewBox="10 4 290 112" role="img" aria-label="Corte de un balín: por dentro el metal base, por fuera la capa de oro de 18k">
+          <defs><linearGradient id="oro-lam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f6f2a"/><stop offset=".35" stop-color="#e6cf92"/><stop offset=".6" stop-color="#b8923f"/><stop offset="1" stop-color="#8f6f2a"/></linearGradient>
+          <radialGradient id="base-lam" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f3ebdd"/><stop offset="1" stop-color="#d9ccb6"/></radialGradient></defs>
+          <circle cx="62" cy="60" r="52" fill="url(#oro-lam)"/><circle cx="62" cy="60" r="46" fill="url(#base-lam)"/>
+          <g fill="none" stroke="#a68636"><path d="M104 34H150"/><path d="M74 80H150"/></g>
+          <g fill="#a68636"><circle cx="104" cy="34" r="2.6"/><circle cx="74" cy="80" r="2.6"/></g>
+          <g fill="#1c1813" font-size="13" font-weight="500"><text x="158" y="38.5">Capa de oro 18k</text><text x="158" y="84.5">Metal base</text></g><text x="158" y="106" font-size="10" fill="#4a4238">Dibujo sin escala</text>
+        </svg>
+      </figure>`;
 escribir("/", layout({
   titulo: "Inicio",
   ruta: "/",
   descripcion: `Tejidos y joyas en oro laminado 18k. Envío gratis a ${GRATIS}. Pide fácil por WhatsApp.`,
   extraHead: `${joyasCarrusel[0] ? `<link rel="preload" as="image" href="/${esc(joyasCarrusel[0].miniatura)}" imagesrcset="/${esc(joyasCarrusel[0].miniatura)} 600w, /${esc(joyasCarrusel[0].imagenes[0])} 1000w" imagesizes="${TAM_CARRUSEL}">` : ""}
 <script type="application/ld+json">${jsonSeguro({
-    "@context": "https://schema.org", "@type": "JewelryStore", name: N.marca, url: URL, image: URL + OG_SITIO.src, logo: `${URL}/apple-touch-icon.png`,
+    "@context": "https://schema.org", "@type": "JewelryStore", name: N.marca, foundingDate: String(N.desde), url: URL, image: URL + OG_SITIO.src, logo: `${URL}/apple-touch-icon.png`,
     telephone: "+" + N.whatsapp, areaServed: N.ciudades_envio_gratis,
     address: { "@type": "PostalAddress", addressLocality: "Granada", addressRegion: "Meta", addressCountry: "CO" },
     sameAs: [N.instagram, N.tiktok, N.facebook].filter(Boolean),
@@ -443,6 +455,22 @@ escribir("/", layout({
       <a class="btn btn--oscuro" href="/arma-tu-pulsera/">Ver opciones</a>
     </div>
   </div></div>
+</section>
+
+<section class="seccion seccion--laminado" aria-labelledby="t-laminado">
+  <div class="contenedor laminado">
+    <div class="laminado__texto">
+      <h2 class="titulo-lineas titulo-lineas--izq" id="t-laminado">¿Qué es el oro laminado 18k?</h2>
+      <p>Es una joya hecha en un metal base y recubierta con una capa de oro de 18 quilates. Tiene el color y el brillo del oro, a un precio mucho más accesible que el oro macizo.</p>
+      ${DIBUJO_LAMINADO}
+    </div>
+    <ul class="laminado__puntos">
+      <li>${IC.destello}<div><h3>Oro de 18 quilates</h3><p>El recubrimiento es de oro 18k: 18 de cada 24 partes son oro puro, el 75 %.</p></div></li>
+      <li>${IC.escudo}<div><h3>Con garantía</h3><p>De 2 a 5 años por cambio de tono, según la pieza.</p></div></li>
+      <li>${IC.mano}<div><h3>Fácil de cuidar</h3><p>Evita perfumes, cremas y agua de piscina o de mar, y límpiala con un paño suave.</p></div></li>
+      <li class="laminado__enlace"><a class="enlace-flecha" href="/envios-y-garantia/">Ver garantía y cuidados ${IC.flecha}</a></li>
+    </ul>
+  </div>
 </section>`,
 }));
 
