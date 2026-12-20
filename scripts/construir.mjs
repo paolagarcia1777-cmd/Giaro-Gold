@@ -304,13 +304,12 @@ ${contenido}
 
 <footer class="pie">
   <div class="contenedor">
-  <div class="pie__fila">
+  <div class="pie__marca">
     <a class="logo-enlace" href="/" aria-label="${esc(N.marca)}, inicio"><span class="logo logo--pie">${imgMarca("monograma.png", MARCA.monograma, "logo__mono")}${imgMarca("nombre.png", MARCA.nombre, "logo__nombre", esc(N.marca))}${MARCA.lema ? imgMarca("lema.png", MARCA.lema, "logo__lema", "Joyas en oro laminado 18k") : ""}</span></a>
-    <div class="pie__pago"><h2 class="pie__titulo">Medios de pago</h2><p class="pagos"><img src="/img/pagos/nequi.webp" alt="Nequi" title="Nequi" width="40" height="40" loading="lazy"><img src="/img/pagos/daviplata.webp" alt="Daviplata" title="Daviplata" width="40" height="40" loading="lazy"></p></div>
-    <div class="pie__tienda"><h2 class="pie__titulo">Tienda virtual</h2><p>Desde ${N.desde}</p></div>
     <div class="pie__redes">${redes}</div>
   </div>
-  <div class="pie__legal"><span>© ${new Date().getFullYear()} ${esc(N.marca)}</span><span>Las fotos son de referencia; confirmamos disponibilidad por WhatsApp.</span></div>
+  <div class="pie__pago"><h2 class="pie__titulo">Medios de pago</h2><p class="pagos"><img src="/img/pagos/nequi.webp" alt="Nequi" title="Nequi" width="30" height="30" loading="lazy"><img src="/img/pagos/daviplata.webp" alt="Daviplata" title="Daviplata" width="30" height="30" loading="lazy"></p></div>
+  <div class="pie__legal"><p>© ${new Date().getFullYear()} ${esc(N.marca)} · Tienda virtual desde ${N.desde}</p><p>Las fotos son de referencia; confirmamos disponibilidad por WhatsApp.</p></div>
   </div>
 </footer>
 

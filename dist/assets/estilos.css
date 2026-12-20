@@ -547,32 +547,20 @@ select.campo { padding-right: 40px; background-image: url("data:image/svg+xml,%3
 .arma img { width: 100%; height: auto; border: 1px solid var(--linea); }
 
 /* ---------- pie (fondo claro, letra negra) ---------- */
-.pie { background: var(--crema); color: var(--texto); border-top: 1px solid var(--linea); padding: 32px 0 88px; font-size: .86rem; font-weight: 400; }
-/* Logo, medios de pago y redes en una misma fila (en computador); en el celular los medios de pago van debajo */
-.pie__fila { display: grid; grid-template: "logo redes" auto "pago tienda" auto / 1fr auto; align-items: center; gap: 24px 12px; }
-.pie__fila .logo-enlace { grid-area: logo; justify-self: start; }
-.logo--pie { flex-direction: column; align-items: center; gap: 9px; }
-.logo--pie .logo__mono { height: 52px; }
-.logo--pie .logo__nombre { height: 14px; }
-.logo--pie .logo__lema { height: 9px; }
-.pie__redes { grid-area: redes; display: flex; justify-content: flex-end; margin-right: -11px; color: var(--tinta); }
-@media (max-width: 350px) { .pie__redes .icono-btn { width: 36px; } }
-.pie__pago { grid-area: pago; }
-.pie__tienda { grid-area: tienda; text-align: right; }
-.pie__pago, .pie__tienda { align-self: stretch; padding-top: 20px; }
-.pie__pago p, .pie__tienda p { display: flex; align-items: center; min-height: 40px; margin: 10px 0 0; }
-.pie__tienda p { justify-content: flex-end; }
-.pagos { gap: 10px; }
-.pagos img { width: 40px; height: 40px; border-radius: 10px; }
-.pie__titulo { margin: 0; font-family: var(--titulo); font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta); }
-@media (min-width: 760px) {
-  .pie__fila { grid-template: "logo pago tienda redes" auto / 1fr auto auto 1fr; gap: 56px; }
-  .pie__pago, .pie__tienda { align-self: center; padding: 0; text-align: left; }
-  .pie__tienda p { justify-content: flex-start; }
-  .logo--pie .logo__mono { height: 60px; }
-  .logo--pie .logo__nombre { height: 16px; }
-  .logo--pie .logo__lema { height: 10px; }
-}
+.pie { background: var(--crema); color: var(--texto); border-top: 1px solid var(--linea); padding: 36px 0 88px; font-size: .86rem; font-weight: 400; text-align: center; }
 .pie a { text-decoration: none; }
 .pie a:hover { color: var(--oro-osc); }
-.pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--linea); font-size: .74rem; color: var(--suave); }
+/* Todo centrado: logo, redes debajo, medios de pago y el texto final */
+.pie__marca { display: grid; justify-items: center; gap: 12px; }
+.logo--pie { flex-direction: column; align-items: center; gap: 10px; }
+.logo--pie .logo__mono { height: 72px; }
+.logo--pie .logo__nombre { height: 18px; }
+.logo--pie .logo__lema { height: 11px; }
+.pie__redes { display: flex; justify-content: center; gap: 6px; color: var(--tinta); }
+.pie__pago { margin-top: 22px; }
+.pie__titulo { margin: 0; font-family: var(--titulo); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta); }
+.pagos { display: flex; justify-content: center; gap: 8px; margin: 10px 0 0; }
+.pagos img { width: 30px; height: 30px; border-radius: 8px; }
+.pie__legal { margin-top: 24px; font-size: .74rem; color: var(--suave); }
+.pie__legal p { margin: 4px 0 0; }
+@media (min-width: 760px) { .pie { padding-bottom: 40px; } }
