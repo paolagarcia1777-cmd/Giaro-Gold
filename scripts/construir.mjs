@@ -760,7 +760,7 @@ escribir("/envios-y-garantia", layout({
   <div class="contenedor tres-columnas">
     <div class="caja"><span class="icono-caja">${IC.camion}</span><h2>Envíos</h2>
       <ul class="lista-fina">
-        <li><strong>Gratis</strong> ${esc(N.zona_envio_gratis)}, incluidos los municipios de la ruta, como Acacías y Guamal.</li>
+        <li><strong>Gratis</strong> ${esc(N.zona_envio_gratis)}, pasando por Guamal y Acacías, y también en Cubarral y Fuente de Oro.</li>
         <li><strong>Otras ciudades:</strong> ${esc(N.mensaje_otras_ciudades.charAt(0).toLowerCase() + N.mensaje_otras_ciudades.slice(1))}.</li>
         <li><strong>${COL.propio.nombre}:</strong> ${esc(N.entrega_inmediata.toLowerCase())}. ${esc(N.tiempo_envio)}</li>
         <li><strong>${COL.encargo.nombre}:</strong> tiempo de entrega de ${esc(N.entrega_encargo_dias)}.</li>
