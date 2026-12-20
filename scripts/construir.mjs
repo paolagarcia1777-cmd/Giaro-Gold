@@ -184,7 +184,6 @@ const IC = {
   escudo: svg(`<path d="M12 3l7.5 2.8v5.6c0 4.4-3.2 8.2-7.5 9.1-4.3-.9-7.5-4.7-7.5-9.1V5.8z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>`),
   foto: svg(`<path d="M4 7.5h3.6L9 5.5h6l1.4 2H20v11H4z"/><circle cx="12" cy="12.8" r="3.4"/>`),
   reloj: svg(`<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>`),
-  pago: svg(`<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h3"/>`),
   mano: svg(`<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.5 6.5-6 6.5-2.6 0-4.2-1.4-5.4-3.4L3.8 13.5a1.4 1.4 0 0 1 2.3-1.6L8 14"/>`),
   flecha: svg(`<path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/>`),
   izq: svg(`<path d="M14.5 5.5L8 12l6.5 6.5"/>`),
@@ -798,19 +797,20 @@ escribir("/envios-y-garantia", layout({
 }));
 
 // ================= CONTACTO =================
+const CONTACTOS = [
+  [IC.wa, "WhatsApp", telefonoVisible, enlaceWA(`Hola ${N.marca}, quiero hacer una consulta.`)],
+  N.instagram && [IC.ig, "Instagram", N.instagram_usuario || "Síguenos", N.instagram],
+  N.tiktok && [IC.tt, "TikTok", N.tiktok_usuario || "Síguenos", N.tiktok],
+  N.facebook && [IC.fb, "Facebook", "Síguenos", N.facebook],
+  N.correo && [IC.gmail, "Correo", N.correo, `mailto:${N.correo}`],
+].filter(Boolean);
 escribir("/contacto", layout({
   titulo: "Contacto",
   ruta: "/contacto/",
   descripcion: `Escríbenos por WhatsApp o síguenos en redes. ${N.marca}: joyería en oro laminado 18k en ${SEDE}.`,
   contenido: paginaSimple("Contacto", `Atendemos en ${esc(SEDE)} (Meta) y enviamos a toda Colombia.`, `
-<section class="seccion seccion--corta">
-  <div class="contenedor tres-columnas">
-    <a class="caja caja--enlace" href="${enlaceWA(`Hola ${N.marca}, quiero hacer una consulta.`)}" target="_blank" rel="noopener"><span class="icono-caja">${IC.wa}</span><h2>WhatsApp</h2><p>${esc(telefonoVisible)}</p><span class="enlace-flecha">Escribir ${IC.flecha}</span></a>
-    ${N.instagram ? `<a class="caja caja--enlace" href="${esc(N.instagram)}" target="_blank" rel="noopener"><span class="icono-caja">${IC.ig}</span><h2>Instagram</h2><p>${esc(N.instagram_usuario || "Síguenos")}</p><span class="enlace-flecha">Seguir ${IC.flecha}</span></a>` : ""}
-    ${N.tiktok ? `<a class="caja caja--enlace" href="${esc(N.tiktok)}" target="_blank" rel="noopener"><span class="icono-caja">${IC.tt}</span><h2>TikTok</h2><p>${esc(N.tiktok_usuario || "Síguenos")}</p><span class="enlace-flecha">Seguir ${IC.flecha}</span></a>` : ""}
-    ${N.facebook ? `<a class="caja caja--enlace" href="${esc(N.facebook)}" target="_blank" rel="noopener"><span class="icono-caja">${IC.fb}</span><h2>Facebook</h2><p>Síguenos</p><span class="enlace-flecha">Visitar ${IC.flecha}</span></a>` : ""}
-    <div class="caja"><span class="icono-caja">${IC.pago}</span><h2>Pagos</h2><p>Nequi y Daviplata. Te enviamos los datos al confirmar tu pedido.</p></div>
-  </div>
+<section class="contenedor contactos">${CONTACTOS.map(([icono, nombre, dato, enlace]) => `
+  <a class="contacto" href="${esc(enlace)}"${enlace.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}><span class="contacto__icono">${icono}</span><span class="contacto__texto"><strong>${nombre}</strong> <span>${esc(dato)}</span></span>${IC.der}</a>`).join("")}
 </section>`),
 }));
 
