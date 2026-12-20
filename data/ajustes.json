@@ -184,8 +184,8 @@
         "Chino 1.5 mm": ["Rojo", "Negro"]
       },
       "Balines": {
-        "Lisos": ["3 mm", "4 mm", "5 mm", "6 mm", "7 mm"],
-        "Diamantados": ["3 mm", "4 mm", "6 mm", "8 mm"],
+        "Lisos": ["3 mm", "4 mm", "5 mm", "6 mm"],
+        "Diamantados": ["3 mm", "4 mm", "5 mm", "6 mm", "8 mm"],
         "Fusco": ["6 mm"],
         "Italianos": ["3 mm"]
       },

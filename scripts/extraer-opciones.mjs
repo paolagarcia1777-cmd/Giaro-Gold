@@ -20,8 +20,9 @@ const MAPA = {
     "Chino 1.5 mm": { Rojo: [62, 1], Negro: [62, 0] },
   },
   Balines: {
-    Lisos: { "3 mm": [58, 0], "4 mm": [58, 1], "5 mm": [58, 11], "6 mm": [58, 2], "7 mm": [58, 3] },
-    Diamantados: { "3 mm": [58, 5], "4 mm": [58, 12], "6 mm": [58, 4], "8 mm": [58, 6] },
+    Lisos: { "3 mm": [58, 0], "4 mm": [58, 1], "5 mm": [58, 11], "6 mm": [58, 2] },
+    // el diamantado de 5 mm no está en el catálogo: es la foto del de 6 mm, en un tamaño intermedio
+    Diamantados: { "3 mm": [58, 5], "4 mm": [58, 12], "5 mm": [58, 4], "6 mm": [58, 4], "8 mm": [58, 6] },
     Fusco: { "6 mm": [58, 7] },
     Italianos: { "3 mm": [58, 10] },
   },

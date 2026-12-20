@@ -667,7 +667,7 @@ const fotoArma = (...partes) => { const f = `img/opciones/${slug(partes.join(" "
 // Tres fotos pequeñas por fila, que adelantan lo que hay adentro cuando está cerrada.
 const MINIS_ARMA = {
   Hilo: ["Chino 1.0 mm Celeste", "Chino 0.8 mm Rosado", "Chino 1.0 mm Rojo"],
-  Balines: ["Lisos 7 mm", "Fusco 6 mm", "Diamantados 8 mm"],
+  Balines: ["Lisos 6 mm", "Fusco 6 mm", "Diamantados 8 mm"],
   Neoprenos: ["Liso 8 mm Azul oscuro", "Liso 8 mm Rojo", "Rayado 8 mm Amarillo"],
   Herraje: ["Van Cleef Van Cleef verde pequeño", "Santos San Miguel", "Otros Colombia (Goldfield)"],
 };
