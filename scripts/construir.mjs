@@ -129,7 +129,7 @@ const configJS = `window.NEGOCIO=${jsonSeguro({
   entrega_encargo_dias: N.entrega_encargo_dias,
   categorias: Object.fromEntries(Object.entries(CATEGORIAS).map(([t, cs]) => [t, Object.fromEntries(cs.map((c) => [c.nombre, c.ruta]))])),
 })};`;
-// Decoración de Navidad (ajustes.json → navidad): solo en el inicio y hasta la fecha indicada, inclusive (hora de Colombia)
+// Decoración de Navidad (ajustes.json → navidad): el inicio y el gorrito del logo en todas las páginas, hasta la fecha indicada, inclusive (hora de Colombia)
 const finNavidad = ajustes.navidad?.activa ? new Date(Date.parse(ajustes.navidad.hasta + "T00:00:00-05:00") + 864e5) : null;
 if (finNavidad && Number.isNaN(+finNavidad)) { console.error('ajustes.json → navidad.hasta debe ser una fecha como "2027-01-06"'); process.exit(1); }
 const NAVIDAD = finNavidad && new Date() < finNavidad ? { fin: finNavidad.toISOString(), css: fs.readFileSync(ruta("src", "navidad.css"), "utf8"), js: fs.readFileSync(ruta("src", "navidad.js"), "utf8") } : null;
@@ -274,7 +274,9 @@ function layout({ titulo, descripcion, ruta: rutaPagina, imagen = null, contenid
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/estilos.css?v=${version}">
+<link rel="stylesheet" href="/assets/estilos.css?v=${version}">${NAVIDAD ? `
+<script>if(new Date()<new Date("${NAVIDAD.fin}"))document.documentElement.classList.add("navidad")</script>
+<link rel="stylesheet" href="/assets/navidad.css?v=${version}">` : ""}
 ${extraHead}
 </head>
 <body>
@@ -419,8 +421,6 @@ escribir("/", layout({
   ruta: "/",
   descripcion: `Tejidos y joyas en oro laminado 18k. ${ENVIO_GRATIS}. Pide fácil por WhatsApp.`,
   extraHead: `${joyasCarrusel[0] ? `<link rel="preload" as="image" href="/${esc(joyasCarrusel[0].miniatura)}" imagesrcset="/${esc(joyasCarrusel[0].miniatura)} 600w, /${esc(joyasCarrusel[0].imagenes[0])} 1000w" imagesizes="${TAM_CARRUSEL}">` : ""}${NAVIDAD ? `
-<script>if(new Date()<new Date("${NAVIDAD.fin}"))document.documentElement.classList.add("navidad")</script>
-<link rel="stylesheet" href="/assets/navidad.css?v=${version}">
 <script src="/assets/navidad.js?v=${version}" defer></script>` : ""}
 <script type="application/ld+json">${jsonSeguro({
     "@context": "https://schema.org", "@type": "JewelryStore", name: N.marca, foundingDate: String(N.desde), url: URL, image: URL + OG_SITIO.src, logo: `${URL}/apple-touch-icon.png`,

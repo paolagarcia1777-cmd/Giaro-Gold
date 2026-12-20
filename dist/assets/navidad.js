@@ -1,4 +1,4 @@
-// Decoración de Navidad del inicio: saludo con pino y esferas, adorno de Arma tu pulsera, cajas de regalo al final y copos de nieve.
+// Decoración de Navidad del inicio: saludo con pino y esferas, esferas en Arma tu pulsera, cajas de regalo al final y copos de nieve.
 // Se prende y se apaga en data/ajustes.json → navidad (scripts/construir.mjs lo agrega solo al inicio).
 (() => {
   const raiz = document.documentElement;
@@ -62,7 +62,7 @@
   const colgar = (lista) => `<div class="nav-esferas" aria-hidden="true">${lista.map(([x, h, w, t, a], i) => `<div class="colgante${a ? " solo-ancho" : ""}" style="--x:${x}%;--h:${h}px;--w:${w}px;--r:${(-i * 1.3).toFixed(1)}s">${esfera(t)}</div>`).join("")}</div>`;
 
   // ---------- pino ----------
-  const VERDES = [["#16301f", "#1f4029"], ["#234a30", "#2f5d3d"], ["#3b6d48", "#588a5f"]], ORO = ["#fff3c9", "#d8b052", "#7a5a1c"], BAYA = ["#f0a3ac", "#a32a3c", "#4b0f1a"];
+  const VERDES = [["#16301f", "#1f4029"], ["#234a30", "#2f5d3d"], ["#3b6d48", "#588a5f"]], ORO = ["#fff3c9", "#d8b052", "#7a5a1c"];
   function ramita(x, px, py, ang, largo, capa, r) {
     const [c1, c2] = VERDES[capa]; x.save(); x.translate(px, py); x.rotate(ang); x.lineCap = "round";
     x.strokeStyle = "#4a3a22"; x.lineWidth = 1.1; x.beginPath(); x.moveTo(0, 0); x.lineTo(largo * .9, 0); x.stroke(); x.lineWidth = 1.25;
@@ -102,18 +102,11 @@
     new ResizeObserver(() => { const W = caja.clientWidth; if (!W || W === w) return; w = W; const H = alto(); c.style.height = H + "px"; pintar(lienzo(c, W, H), W, H); }).observe(caja);
   }
 
-  // ---------- Arma tu pulsera: pino en las esquinas y esferas colgantes ----------
+  // ---------- Arma tu pulsera: esferas colgantes ----------
   const banda = document.querySelector(".banda--crema");
   if (banda) {
     const z = document.createElement("div"); z.className = "nav-banda"; z.setAttribute("aria-hidden", "true"); banda.append(z);
     z.innerHTML = colgar([[7, 40, 38, "diamantada"], [18, 16, 28, "perla"], [82, 20, 28, "oro"], [93, 44, 38, "diamantada"], [13, 88, 44, "oro", 1], [25, 22, 34, "diamantada", 1], [75, 18, 34, "perla", 1], [87, 92, 44, "oro", 1]]);
-    dibujo(z, () => 110, (x, W) => {
-      const r = azar(9), g = grande() ? 1.35 : 1, alcance = W * (grande() ? .28 : .33);
-      for (let capa = 0; capa < 3; capa++) for (const lado of [0, 1]) for (let d = 0; d < alcance; d += 6.5 * g) {
-        ramita(x, lado ? W - d : d, (r() * 5 - 2) * g, lado ? Math.PI - (.2 + r() * .95) : .2 + r() * .95, 25 * g * (1.1 - .6 * d / alcance) * (.8 + r() * .4), capa, r);
-      }
-      for (const [f, tono] of [[.14, BAYA], [.43, ORO], [.74, BAYA]]) for (const lado of [0, 1]) for (const [dx, dy] of [[-4, 4], [4, 3], [0, 10]]) bola(x, (lado ? W - f * alcance : f * alcance) + dx * g, (4 + dy) * g, 4 * g, tono);
-    });
   }
 
   // ---------- cajas de regalo antes del pie ----------
