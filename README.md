@@ -21,7 +21,7 @@ fuentes/logo-giaro-gold.png       tu logo (encabezado, pie, favicon e imagen par
 public/               imágenes optimizadas (webp)
   img/fotos/           tus fotos nuevas de tejidos (no se borran al volver a extraer el PDF)
 fuentes/fotos-originales/  las fotos tal como las mandaste, antes de encuadrarlas
-src/                  estilos.css y app.js del sitio
+src/                  estilos.css y app.js del sitio; navidad.css y navidad.js son la decoración de Navidad
 scripts/
   extraer-catalogo.mjs    PDF → tejidos.json + fotos
   extraer-mayorista.mjs   tienda del mayorista → mayorista.json + fotos
@@ -60,6 +60,7 @@ npm run publicar -- "mensaje"   # construye, revisa y sube a GitHub (Cloudflare 
 - **Corregir el encuadre de una foto de tejido:** las fotos de los tejidos se recortan solas centrando la joya (se busca por sus cuentas doradas). Si alguna queda mal, en `data/ajustes.json` → `encuadre` pon dónde está la joya y cuánto acercar, por ejemplo `"GG-005": { "x": 0.6, "y": 0.5, "zoom": 1.2 }`, y corre `npm run construir`.
 - **Foto nueva donde la joya queda muy arriba o muy abajo:** guarda la original en `fuentes/fotos-originales/` y corre `node scripts/encuadrar-foto.mjs <original> public/img/fotos/<nombre>.jpg <fila-del-centro-de-la-joya>`. La deja en 4:5 con la joya centrada, alargando el fondo difuminado por el lado que falta (así se hicieron GG-076 y GG-077). Después asígnala en `productos` como arriba.
 - **Cambiar las fotos del inicio:** en `data/ajustes.json` → `portada.carrusel` van las joyas que se deslizan al comienzo del inicio (en ese orden), y en `portada.categorias` la joya de cada círculo de categoría (por ejemplo `"Tejidos · Pulseras": "GG-058"`).
+- **Decoración de Navidad del inicio** (saludo y copos de nieve): en `data/ajustes.json` → `navidad`. `hasta` es el último día en que se ve y después se quita sola, sin hacer nada. Para quitarla antes pon `"activa": false`, y para el próximo año cambia la fecha. Luego corre `npm run construir`.
 - **Cambiar lo que se puede elegir en Arma tu pulsera** (se agotó un hilo, llegó un herraje, cambió un precio): edita `data/ajustes.json` → `arma_tu_pulsera.listas` y corre `npm run construir`. En Herraje el número es el precio. La foto de cada opción está en `public/img/opciones/` con el nombre `lista-grupo-opcion.webp` (por ejemplo `hilo-chino-1-0-mm-rojo.webp` o `herraje-santos-guadalupe.webp`): para una opción nueva, guarda ahí su foto con ese nombre. Sin foto se muestra un círculo de color. Las fotos actuales se sacaron del catálogo con `node scripts/extraer-opciones.mjs`, que vuelve a crear toda la carpeta.
 - **Cambiar el logo:** reemplaza `fuentes/logo-giaro-gold.png` (fondo liso) y corre `npm run construir`.
 

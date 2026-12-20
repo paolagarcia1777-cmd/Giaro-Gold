@@ -129,9 +129,14 @@ const configJS = `window.NEGOCIO=${jsonSeguro({
   entrega_encargo_dias: N.entrega_encargo_dias,
   categorias: Object.fromEntries(Object.entries(CATEGORIAS).map(([t, cs]) => [t, Object.fromEntries(cs.map((c) => [c.nombre, c.ruta]))])),
 })};`;
-const version = crypto.createHash("md5").update(css + js + configJS).digest("hex").slice(0, 8);
+// Decoración de Navidad (ajustes.json → navidad): solo en el inicio y hasta la fecha indicada, inclusive (hora de Colombia)
+const finNavidad = ajustes.navidad?.activa ? new Date(Date.parse(ajustes.navidad.hasta + "T00:00:00-05:00") + 864e5) : null;
+if (finNavidad && Number.isNaN(+finNavidad)) { console.error('ajustes.json → navidad.hasta debe ser una fecha como "2027-01-06"'); process.exit(1); }
+const NAVIDAD = finNavidad && new Date() < finNavidad ? { fin: finNavidad.toISOString(), css: fs.readFileSync(ruta("src", "navidad.css"), "utf8"), js: fs.readFileSync(ruta("src", "navidad.js"), "utf8") } : null;
+const version = crypto.createHash("md5").update(css + js + configJS + (NAVIDAD ? NAVIDAD.css + NAVIDAD.js : "")).digest("hex").slice(0, 8);
 fs.writeFileSync(path.join(DIST, "assets", "estilos.css"), css);
 fs.writeFileSync(path.join(DIST, "assets", "app.js"), js);
+if (NAVIDAD) for (const ext of ["css", "js"]) fs.writeFileSync(path.join(DIST, "assets", "navidad." + ext), NAVIDAD[ext]);
 fs.writeFileSync(path.join(DIST, "assets", "config.js"), configJS);
 fs.mkdirSync(path.join(DIST, "data"), { recursive: true });
 fs.writeFileSync(path.join(DIST, "data", "productos.json"), JSON.stringify({ productos }));
@@ -413,14 +418,20 @@ escribir("/", layout({
   titulo: "Inicio",
   ruta: "/",
   descripcion: `Tejidos y joyas en oro laminado 18k. ${ENVIO_GRATIS}. Pide fácil por WhatsApp.`,
-  extraHead: `${joyasCarrusel[0] ? `<link rel="preload" as="image" href="/${esc(joyasCarrusel[0].miniatura)}" imagesrcset="/${esc(joyasCarrusel[0].miniatura)} 600w, /${esc(joyasCarrusel[0].imagenes[0])} 1000w" imagesizes="${TAM_CARRUSEL}">` : ""}
+  extraHead: `${joyasCarrusel[0] ? `<link rel="preload" as="image" href="/${esc(joyasCarrusel[0].miniatura)}" imagesrcset="/${esc(joyasCarrusel[0].miniatura)} 600w, /${esc(joyasCarrusel[0].imagenes[0])} 1000w" imagesizes="${TAM_CARRUSEL}">` : ""}${NAVIDAD ? `
+<script>if(new Date()<new Date("${NAVIDAD.fin}"))document.documentElement.classList.add("navidad")</script>
+<link rel="stylesheet" href="/assets/navidad.css?v=${version}">
+<script src="/assets/navidad.js?v=${version}" defer></script>` : ""}
 <script type="application/ld+json">${jsonSeguro({
     "@context": "https://schema.org", "@type": "JewelryStore", name: N.marca, foundingDate: String(N.desde), url: URL, image: URL + OG_SITIO.src, logo: `${URL}/apple-touch-icon.png`,
     telephone: "+" + N.whatsapp, areaServed: N.ciudades_envio_gratis,
     address: { "@type": "PostalAddress", addressLocality: "Granada", addressRegion: "Meta", addressCountry: "CO" },
     sameAs: [N.instagram, N.tiktok, N.facebook].filter(Boolean),
   })}</script>`,
-  contenido: `
+  contenido: `${NAVIDAD ? `
+<section class="saludo" data-saludo aria-labelledby="t-saludo">
+  <div class="saludo__texto"><h2 id="t-saludo">Feliz Navidad</h2><p data-enero="Regala una joya en oro laminado 18k.">Este diciembre, regala una joya en oro laminado 18k.</p><a href="${COL.encargo.ruta}">Ver joyas</a></div>
+</section>` : ""}
 <section class="carrusel" aria-roledescription="carrusel" aria-label="Joyas hechas a mano" data-carrusel data-carrusel-auto>
   <h1 class="oculto">${esc(N.marca)} · Joyas en oro laminado 18k tejidas a mano</h1>
   <div class="carrusel__marco">
