@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/estilos.css?v=8514e7a8">
+<link rel="stylesheet" href="/assets/estilos.css?v=f44f6c52">
 <script>if(new Date()<new Date("2027-01-07T05:00:00.000Z"))document.documentElement.classList.add("navidad")</script>
-<link rel="stylesheet" href="/assets/navidad.css?v=8514e7a8">
+<link rel="stylesheet" href="/assets/navidad.css?v=f44f6c52">
 
 </head>
 <body>
@@ -95,22 +95,21 @@
   <h1 class="titulo-lineas">Envíos y garantía</h1>
   <p class="cabeza__sub">Todo lo que necesitas saber para recibir y cuidar tus joyas.</p></div>
 
-<section class="seccion seccion--corta">
-  <div class="contenedor tres-columnas">
-    <div class="caja"><span class="icono-caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg></span><h2>Envíos</h2>
+<section class="contenedor infos">
+    <details class="info" id="envios" open><summary><span class="info__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg></span><h2>Envíos</h2></summary><div class="info__texto">
       <ul class="lista-fina">
         <li><strong>Envíos gratis</strong> desde Granada hasta Villavicencio.</li>
         <li><strong>Otras ciudades:</strong> coordinamos tu envío por WhatsApp.</li>
         <li><strong>Tejidos:</strong> entrega inmediata. El envío demora entre 2 y 3 días hábiles.</li>
         <li><strong>Joyas:</strong> tiempo de entrega de 5 días.</li>
       </ul>
-    </div>
-    <div class="caja"><span class="icono-caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 2.8v5.6c0 4.4-3.2 8.2-7.5 9.1-4.3-.9-7.5-4.7-7.5-9.1V5.8z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span><h2>Garantía</h2>
+    </div></details>
+    <details class="info" id="garantia" open><summary><span class="info__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 2.8v5.6c0 4.4-3.2 8.2-7.5 9.1-4.3-.9-7.5-4.7-7.5-9.1V5.8z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span><h2>Garantía</h2></summary><div class="info__texto">
       <p>Nuestros balines tienen garantía de 2 a 5 años por cambio de tono.</p>
       <p>En las joyas y los herrajes la garantía varía entre 2 y 5 años por cambio de tono, según la pieza. Pregúntanos por la de la joya que te interesa.</p>
       <p>Los herrajes de Colombia son de material Goldfield, así que su duración depende del cuidado que les des.</p>
-    </div>
-    <div class="caja"><span class="icono-caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.4 2.4M15.3 15.3l2.4 2.4M6.3 17.7l2.4-2.4M15.3 8.7l2.4-2.4"/></svg></span><h2>Cuidado del oro laminado</h2>
+    </div></details>
+    <details class="info" id="cuidado" open><summary><span class="info__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.4 2.4M15.3 15.3l2.4 2.4M6.3 17.7l2.4-2.4M15.3 8.7l2.4-2.4"/></svg></span><h2>Cuidado del oro laminado</h2></summary><div class="info__texto">
       <ul class="lista-fina">
         <li><strong>Te obsequiamos un paño</strong> para la limpieza de tus joyas.</li>
         <li>Aplica perfumes, cremas y lociones antes de ponerte tus joyas.</li>
@@ -119,9 +118,10 @@
         <li>Guárdalas por separado, en una bolsita o un joyero.</li>
         <li>No uses químicos, cepillos ni polvos abrasivos.</li>
       </ul>
-    </div>
-  </div>
+    </div></details>
 </section>
+<script>/* En el celular solo queda abierto el primero (o el del enlace, como #garantia); en el computador se ven los tres */
+{const d=[...document.querySelectorAll(".info")],m=matchMedia("(min-width: 900px)"),pedido=d.find((x)=>"#"+x.id===location.hash)||d[0],ajustar=()=>d.forEach((x)=>{x.open=m.matches||x===pedido});ajustar();m.addEventListener("change",ajustar)}</script>
 </main>
 
 <footer class="pie">
@@ -177,7 +177,7 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/assets/config.js?v=8514e7a8"></script>
-<script src="/assets/app.js?v=8514e7a8" defer></script>
+<script src="/assets/config.js?v=f44f6c52"></script>
+<script src="/assets/app.js?v=f44f6c52" defer></script>
 </body>
 </html>

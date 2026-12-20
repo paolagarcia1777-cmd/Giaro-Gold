@@ -460,20 +460,34 @@ select.campo { padding-right: 40px; background-image: url("data:image/svg+xml,%3
 .pasos li::before { content: counter(paso, decimal-leading-zero); display: block; margin-bottom: 12px; font-family: var(--titulo); font-size: 1.9rem; line-height: 1; color: var(--oro); }
 .pasos h2 { font-size: 1.02rem; letter-spacing: .06em; color: var(--oliva); margin-bottom: .5em; }
 .pasos p { margin: 0; color: var(--suave); font-size: .88rem; font-weight: 400; }
-.tres-columnas { display: grid; gap: 18px; }
-@media (min-width: 900px) { .tres-columnas { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
-.caja { display: block; padding: 32px 28px; border: 1px solid var(--linea); background: var(--blanco); text-decoration: none; }
-.caja h2 { font-size: 1.2rem; letter-spacing: .06em; color: var(--oliva); margin: .8em 0 .6em; }
-.caja p { color: var(--suave); font-weight: 400; }
-.icono-caja { display: inline-grid; place-items: center; width: 54px; height: 54px; border: 1px solid var(--linea); border-radius: 50%; color: var(--oro-osc); }
-.icono-caja svg { width: 23px; height: 23px; }
+/* Envíos y garantía: en el celular se abre y se cierra cada tema; en el computador van los tres en fila */
+.infos { display: grid; padding-bottom: 36px; }
+.info { border: 1px solid var(--linea); scroll-margin-top: 240px; }
+.info + .info { border-top: 0; }
+.info summary { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 14px; list-style: none; cursor: pointer; }
+.info summary::-webkit-details-marker { display: none; }
+.info summary::after { content: "+"; font-size: 1.35rem; font-weight: 400; line-height: 1; color: var(--oro); }
+.info[open] summary::after { content: "−"; }
+.info h2 { flex: 1; min-width: 0; margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: .03em; color: var(--oliva); }
+.info__texto { padding: 0 16px 12px; font-size: .88rem; font-weight: 400; line-height: 1.5; color: var(--suave); }
+.info__texto p { margin: 0 0 8px; }
+.info__texto .lista-fina { margin: -6px 0 0; }
+.info__texto .lista-fina li { padding: 8px 0; font-size: inherit; line-height: inherit; }
+@media (min-width: 900px) {
+  .infos { grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 48px; }
+  .info, .info + .info { border: 1px solid var(--linea); }
+  .info summary { padding: 12px 18px 8px; pointer-events: none; }
+  .info summary::after { content: none; }
+  .info[open] summary::after { content: none; }
+  .info__texto { padding: 0 20px 12px; }
+}
 /* Contacto: lista compacta, toda la fila se puede tocar */
 .contactos { display: grid; max-width: 800px; padding-bottom: 36px; }
 .contacto { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 14px; border: 1px solid var(--linea); color: var(--suave); text-decoration: none; transition: background var(--t); }
 .contacto + .contacto { border-top: 0; }
 .contacto:hover { background: var(--crema); }
-.contacto__icono { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--marfil); color: var(--oro-osc); }
-.contacto__icono svg { width: 19px; height: 19px; }
+.contacto__icono, .info__icono { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--marfil); color: var(--oro-osc); }
+.contacto__icono svg, .info__icono svg { width: 19px; height: 19px; }
 .contacto__texto { flex: 1; min-width: 0; display: grid; gap: 1px; line-height: 1.35; }
 .contacto__texto strong { font-size: .92rem; font-weight: 600; letter-spacing: .02em; color: var(--tinta); }
 .contacto__texto span { font-size: .84rem; font-weight: 400; overflow-wrap: anywhere; }

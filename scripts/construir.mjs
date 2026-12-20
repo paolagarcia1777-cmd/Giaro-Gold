@@ -479,7 +479,7 @@ escribir("/", layout({
       <li>${IC.destello}<div><h3>Oro de 18 quilates</h3><p>El recubrimiento es de oro 18k: 18 de cada 24 partes son oro puro, el 75 %.</p></div></li>
       <li>${IC.escudo}<div><h3>Con garantía</h3><p>De 2 a 5 años por cambio de tono, según la pieza.</p></div></li>
       <li>${IC.mano}<div><h3>Fácil de cuidar</h3><p>Evita perfumes, cremas y agua de piscina o de mar, y límpiala con un paño suave.</p></div></li>
-      <li class="laminado__enlace"><a class="enlace-flecha" href="/envios-y-garantia/">Ver garantía y cuidados ${IC.flecha}</a></li>
+      <li class="laminado__enlace"><a class="enlace-flecha" href="/envios-y-garantia/#garantia">Ver garantía y cuidados ${IC.flecha}</a></li>
     </ul>
   </div>
 </section>${NAVIDAD ? `\n<div class="nav-regalos" data-regalos aria-hidden="true"></div>` : ""}`,
@@ -645,7 +645,7 @@ for (const p of productos) {
       <div class="acordeon">
         ${p.descripcion ? `<details open><summary>Descripción</summary><div class="acordeon__contenido"><p class="producto__desc">${esc(p.descripcion)}</p></div></details>` : ""}
         <details><summary>Envío y pago</summary><div class="acordeon__contenido"><p>${esc(ENVIO_GRATIS)}. Para otras ciudades coordinamos el envío contigo por WhatsApp. ${esPropio ? `Tejida a mano por ${esc(N.marca)}. ${esc(N.tiempo_envio)}` : `Tiempo de entrega de ${esc(N.entrega_encargo_dias)}; te confirmamos la fecha por WhatsApp.`} Pagas por Nequi o Daviplata.</p></div></details>
-        <details><summary>Garantía y cuidado</summary><div class="acordeon__contenido"><p>Evita el contacto con perfumes, cremas, agua de piscina o de mar. Límpiala con un paño suave y guárdala por separado. <a href="/envios-y-garantia/">Ver garantía y cuidados</a>.</p></div></details>
+        <details><summary>Garantía y cuidado</summary><div class="acordeon__contenido"><p>Evita el contacto con perfumes, cremas, agua de piscina o de mar. Límpiala con un paño suave y guárdala por separado. <a href="/envios-y-garantia/#garantia">Ver garantía y cuidados</a>.</p></div></details>
       </div>
     </div>
   </div>
@@ -767,22 +767,21 @@ escribir("/envios-y-garantia", layout({
   ruta: "/envios-y-garantia/",
   descripcion: `${ENVIO_GRATIS}. Garantía y cuidados para que tus joyas en oro laminado 18k duren más.`,
   contenido: paginaSimple("Envíos y garantía", "Todo lo que necesitas saber para recibir y cuidar tus joyas.", `
-<section class="seccion seccion--corta">
-  <div class="contenedor tres-columnas">
-    <div class="caja"><span class="icono-caja">${IC.camion}</span><h2>Envíos</h2>
+<section class="contenedor infos">
+    <details class="info" id="envios" open><summary><span class="info__icono">${IC.camion}</span><h2>Envíos</h2></summary><div class="info__texto">
       <ul class="lista-fina">
         <li><strong>Envíos gratis</strong> ${esc(N.zona_envio_gratis)}.</li>
         <li><strong>Otras ciudades:</strong> ${esc(N.mensaje_otras_ciudades.charAt(0).toLowerCase() + N.mensaje_otras_ciudades.slice(1))}.</li>
         <li><strong>${COL.propio.nombre}:</strong> ${esc(N.entrega_inmediata.toLowerCase())}. ${esc(N.tiempo_envio)}</li>
         <li><strong>${COL.encargo.nombre}:</strong> tiempo de entrega de ${esc(N.entrega_encargo_dias)}.</li>
       </ul>
-    </div>
-    <div class="caja"><span class="icono-caja">${IC.escudo}</span><h2>Garantía</h2>
+    </div></details>
+    <details class="info" id="garantia" open><summary><span class="info__icono">${IC.escudo}</span><h2>Garantía</h2></summary><div class="info__texto">
       <p>Nuestros balines tienen garantía de 2 a 5 años por cambio de tono.</p>
       <p>En las joyas y los herrajes la garantía varía entre 2 y 5 años por cambio de tono, según la pieza. Pregúntanos por la de la joya que te interesa.</p>
       <p>Los herrajes de Colombia son de material Goldfield, así que su duración depende del cuidado que les des.</p>
-    </div>
-    <div class="caja"><span class="icono-caja">${IC.destello}</span><h2>Cuidado del oro laminado</h2>
+    </div></details>
+    <details class="info" id="cuidado" open><summary><span class="info__icono">${IC.destello}</span><h2>Cuidado del oro laminado</h2></summary><div class="info__texto">
       <ul class="lista-fina">
         <li><strong>Te obsequiamos un paño</strong> para la limpieza de tus joyas.</li>
         <li>Aplica perfumes, cremas y lociones antes de ponerte tus joyas.</li>
@@ -791,9 +790,10 @@ escribir("/envios-y-garantia", layout({
         <li>Guárdalas por separado, en una bolsita o un joyero.</li>
         <li>No uses químicos, cepillos ni polvos abrasivos.</li>
       </ul>
-    </div>
-  </div>
-</section>`),
+    </div></details>
+</section>
+<script>/* En el celular solo queda abierto el primero (o el del enlace, como #garantia); en el computador se ven los tres */
+{const d=[...document.querySelectorAll(".info")],m=matchMedia("(min-width: 900px)"),pedido=d.find((x)=>"#"+x.id===location.hash)||d[0],ajustar=()=>d.forEach((x)=>{x.open=m.matches||x===pedido});ajustar();m.addEventListener("change",ajustar)}</script>`),
 }));
 
 // ================= CONTACTO =================
