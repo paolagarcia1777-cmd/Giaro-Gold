@@ -8,7 +8,7 @@
     "mostrar_sin_precio: si es true, los productos del mayorista sin precio se muestran como 'Precio a consultar'.",
     "portada.carrusel: las joyas que se deslizan al comienzo del inicio, en ese orden. Si la lista está vacía, se usan las primeras joyas hechas a mano disponibles.",
     "portada.categorias: qué joya se muestra en el cuadro de cada categoría (\"Colección · Categoría\": id). Las que no estén aquí usan una joya destacada.",
-    "portada.categorias_joyas: qué categorías de Joyas aparecen en 'Nuestras categorías' del inicio, en ese orden (por ejemplo Cadenas Dama, Aretes, Dijes, Cadenas Caballero, Balinería…).",
+    "portada.categorias_joyas: qué categorías de Joyas aparecen en 'Categorías destacadas' del inicio, en ese orden (por ejemplo Cadenas Dama, Aretes, Dijes, Cadenas Caballero, Balinería…).",
     "encuadre: para corregir a mano cómo se recorta la foto de una joya hecha a mano. x / y = dónde está la joya (0 = izquierda/arriba, 0.5 = centro, 1 = derecha/abajo); zoom = cuánto acercar (1 = nada, 1.5 = bastante). Las demás fotos se centran solas en la joya.",
     "arma_tu_pulsera.listas: lo que el cliente puede elegir en Arma tu pulsera. Para quitar algo que se agotó, bórralo de la lista; para agregar, escríbelo igual que los demás. En Herraje el número es el precio.",
     "arma_tu_pulsera.colores: color que se muestra cuando un hilo o neopreno todavía no tiene foto en public/img/opciones/."

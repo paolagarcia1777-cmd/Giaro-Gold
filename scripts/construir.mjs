@@ -436,7 +436,7 @@ escribir("/", layout({
 
 <section class="seccion seccion--inicio" aria-labelledby="t-categorias">
   <div class="contenedor">
-    <h2 class="titulo-lineas titulo-lineas--izq" id="t-categorias">Nuestras categorías</h2>
+    <h2 class="titulo-lineas titulo-lineas--izq" id="t-categorias">Categorías destacadas</h2>
     <div class="cats-grilla">${catsInicio.map((c) => `
       <a class="cat-tarjeta" href="${c.ruta}">
         <span class="cat-tarjeta__img"><img src="/${esc(c.foto)}" sizes="${TAM_CATS}" alt="" loading="lazy" decoding="async" width="600" height="750"></span>
