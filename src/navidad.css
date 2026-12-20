@@ -1,7 +1,7 @@
 /* Decoración de Navidad del inicio. Se prende y se apaga en data/ajustes.json → navidad.
    Solo se ve cuando <html> tiene la clase "navidad" (la pone el inicio mientras no pase la fecha límite).
    Los adornos no reciben clics: no estorban para comprar. */
-.saludo { display: none; }
+.saludo, .nav-regalos { display: none; }
 .navidad .saludo { position: relative; z-index: 31; display: block; overflow: hidden; background: linear-gradient(180deg, #6a1826 0%, #4b0f1a 100%); color: #fff; text-align: center; }
 .saludo canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .saludo__texto { position: relative; padding: 84px 20px 30px; }
@@ -20,7 +20,17 @@
 @keyframes vaiven { from { transform: rotate(-2.6deg); } to { transform: rotate(2.6deg); } }
 .solo-ancho { display: none; }
 
+.navidad .banda--crema { position: relative; padding-top: 66px; }
+.nav-banda { position: absolute; inset: 0; pointer-events: none; }
+.nav-banda canvas { position: absolute; left: 0; top: 0; width: 100%; }
+
+.navidad .nav-regalos { display: block; height: 150px; margin-top: -6px; pointer-events: none; }
+.nav-regalos canvas { display: block; width: 100%; }
+.navidad .pie { border-top: 0; }
+
 @media (min-width: 760px) {
+  .navidad .banda--crema { padding-top: 52px; }
+  .navidad .nav-regalos { height: 190px; }
   .solo-ancho { display: block; }
   .saludo__texto { padding: 62px 20px 46px; }
 }

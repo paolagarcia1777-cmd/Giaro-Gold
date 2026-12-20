@@ -1,4 +1,4 @@
-// Decoración de Navidad del inicio: saludo con pino y esferas, y copos de nieve.
+// Decoración de Navidad del inicio: saludo con pino y esferas, adorno de Arma tu pulsera, cajas de regalo al final y copos de nieve.
 // Se prende y se apaga en data/ajustes.json → navidad (scripts/construir.mjs lo agrega solo al inicio).
 (() => {
   const raiz = document.documentElement;
@@ -62,7 +62,7 @@
   const colgar = (lista) => `<div class="nav-esferas" aria-hidden="true">${lista.map(([x, h, w, t, a], i) => `<div class="colgante${a ? " solo-ancho" : ""}" style="--x:${x}%;--h:${h}px;--w:${w}px;--r:${(-i * 1.3).toFixed(1)}s">${esfera(t)}</div>`).join("")}</div>`;
 
   // ---------- pino ----------
-  const VERDES = [["#16301f", "#1f4029"], ["#234a30", "#2f5d3d"], ["#3b6d48", "#588a5f"]], ORO = ["#fff3c9", "#d8b052", "#7a5a1c"];
+  const VERDES = [["#16301f", "#1f4029"], ["#234a30", "#2f5d3d"], ["#3b6d48", "#588a5f"]], ORO = ["#fff3c9", "#d8b052", "#7a5a1c"], BAYA = ["#f0a3ac", "#a32a3c", "#4b0f1a"];
   function ramita(x, px, py, ang, largo, capa, r) {
     const [c1, c2] = VERDES[capa]; x.save(); x.translate(px, py); x.rotate(ang); x.lineCap = "round";
     x.strokeStyle = "#4a3a22"; x.lineWidth = 1.1; x.beginPath(); x.moveTo(0, 0); x.lineTo(largo * .9, 0); x.stroke(); x.lineWidth = 1.25;
@@ -95,6 +95,61 @@
     for (const f of [.05, .13, .24, .31]) for (const lado of [0, 1]) for (const [dx, dy] of [[-4, 3], [4, 2], [0, 9]]) bola(x, (lado ? 1 - f : f) * W + dx * g, (4 + dy) * g, 4 * g, ORO);
   }).observe(s);
   nevar(copos, { total: grande() ? 46 : 24, colores: [["#ffffff"], ["#f3dfae"]], tam: [8, 22], centro: .35 });
+
+  // Lienzo que se vuelve a dibujar cuando cambia el ancho de su caja
+  function dibujo(caja, alto, pintar) {
+    const c = document.createElement("canvas"); caja.prepend(c); let w = 0;
+    new ResizeObserver(() => { const W = caja.clientWidth; if (!W || W === w) return; w = W; const H = alto(); c.style.height = H + "px"; pintar(lienzo(c, W, H), W, H); }).observe(caja);
+  }
+
+  // ---------- Arma tu pulsera: pino en las esquinas y esferas colgantes ----------
+  const banda = document.querySelector(".banda--crema");
+  if (banda) {
+    const z = document.createElement("div"); z.className = "nav-banda"; z.setAttribute("aria-hidden", "true"); banda.append(z);
+    z.innerHTML = colgar([[7, 40, 38, "diamantada"], [18, 16, 28, "perla"], [82, 20, 28, "oro"], [93, 44, 38, "diamantada"], [13, 88, 44, "oro", 1], [25, 22, 34, "diamantada", 1], [75, 18, 34, "perla", 1], [87, 92, 44, "oro", 1]]);
+    dibujo(z, () => 110, (x, W) => {
+      const r = azar(9), g = grande() ? 1.35 : 1, alcance = W * (grande() ? .28 : .33);
+      for (let capa = 0; capa < 3; capa++) for (const lado of [0, 1]) for (let d = 0; d < alcance; d += 6.5 * g) {
+        ramita(x, lado ? W - d : d, (r() * 5 - 2) * g, lado ? Math.PI - (.2 + r() * .95) : .2 + r() * .95, 25 * g * (1.1 - .6 * d / alcance) * (.8 + r() * .4), capa, r);
+      }
+      for (const [f, tono] of [[.14, BAYA], [.43, ORO], [.74, BAYA]]) for (const lado of [0, 1]) for (const [dx, dy] of [[-4, 4], [4, 3], [0, 10]]) bola(x, (lado ? W - f * alcance : f * alcance) + dx * g, (4 + dy) * g, 4 * g, tono);
+    });
+  }
+
+  // ---------- cajas de regalo antes del pie ----------
+  function mono(x, px, py, e, [c1, c2, c3] = ["#a32a3c", "#7c1a2a", "#5c1220"]) {
+    x.save(); x.translate(px, py); x.scale(e, e); x.lineJoin = "round";
+    for (const s of [-1, 1]) {
+      x.save(); x.scale(s, 1);
+      x.fillStyle = c2; x.beginPath(); x.moveTo(1, 2); x.bezierCurveTo(5, 14, 7, 22, 14, 33); x.lineTo(16, 25); x.lineTo(22, 28); x.bezierCurveTo(15, 18, 9, 9, 4, 0); x.fill();
+      x.fillStyle = c1; x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(8, -15, 26, -17, 27, -5); x.bezierCurveTo(28, 8, 12, 10, 0, 0); x.fill();
+      x.fillStyle = c3; x.beginPath(); x.moveTo(3, 0); x.bezierCurveTo(10, -7, 20, -9, 21, -3); x.bezierCurveTo(21, 3, 12, 4, 3, 0); x.fill(); x.restore();
+    }
+    x.fillStyle = c2; x.beginPath(); x.roundRect(-4.5, -5, 9, 10, 3); x.fill(); x.restore();
+  }
+  const PAPEL = [["#8f2232", "#6a1826", "#e3c272", "#c39a3f", "#8a6b28"], ["#d8b457", "#b18a35", "#8f2232", "#6a1826", "#4b0f1a"], ["#2f5d3d", "#1f4029", "#e3c272", "#c39a3f", "#8a6b28"], ["#f6eddd", "#e0d1b6", "#a32a3c", "#7c1a2a", "#5c1220"], ["#26211a", "#14110c", "#e3c272", "#c39a3f", "#8a6b28"]];
+  function regalo(x, px, base, w, h, p, dib) {
+    const [c1, c2, l1, l2, l3] = PAPEL[p], th = Math.max(8, h * .17), y = base - h; x.save();
+    x.fillStyle = "rgba(60,45,20,.16)"; x.beginPath(); x.ellipse(px + w / 2 + 4, base, w * .58, 4.5, 0, 0, 7); x.fill();
+    x.fillStyle = c1; x.fillRect(px, y, w, h); x.save(); x.beginPath(); x.rect(px, y, w, h); x.clip();
+    if (dib === 1) { x.fillStyle = c2; x.globalAlpha = .55; for (let k = -h; k < w + h; k += 11) { x.beginPath(); x.moveTo(px + k, base); x.lineTo(px + k + 5, base); x.lineTo(px + k + 5 + h, y); x.lineTo(px + k + h, y); x.fill(); } }
+    if (dib === 2) { x.fillStyle = l1; x.globalAlpha = .6; for (let a = 0, j = 0; a < h; a += 10, j++) for (let b = j % 2 ? 5 : 0; b < w; b += 11) { x.beginPath(); x.arc(px + b + 4, y + a + 6, 1.4, 0, 7); x.fill(); } }
+    x.restore(); x.fillStyle = c2; x.globalAlpha = .5; x.fillRect(px + w * .8, y, w * .2, h); x.globalAlpha = 1;
+    const cw = Math.max(7, w * .14); x.fillStyle = l2; x.fillRect(px + w / 2 - cw / 2, y, cw, h); x.fillStyle = l1; x.fillRect(px + w / 2 - cw / 2, y, cw * .6, h);
+    x.fillStyle = "rgba(0,0,0,.2)"; x.fillRect(px, y + th, w, 3); x.fillStyle = c1; x.fillRect(px - 3, y, w + 6, th); x.fillStyle = c2; x.globalAlpha = .5; x.fillRect(px + w * .8, y, w * .2 + 3, th); x.globalAlpha = 1;
+    x.fillStyle = "rgba(255,255,255,.25)"; x.fillRect(px - 3, y, w + 6, 1.6); x.fillStyle = l1; x.fillRect(px + w / 2 - cw / 2, y, cw, th);
+    mono(x, px + w / 2, y - 3, Math.min(1.05, w / 62), [l1, l2, l3]); x.restore();
+  }
+  const regalos = document.querySelector("[data-regalos]");
+  if (regalos) dibujo(regalos, () => regalos.clientHeight, (x, W, H) => {
+    const r = azar(17), g = grande() ? 1.25 : 1, base = H - 10;
+    x.fillStyle = "#fbf6ee"; x.fillRect(0, H - 16 * g, W, 16 * g); // el piso es del color del pie
+    const fila = (y, [w0, w1], [h0, h1], paso, ini) => {
+      const n = Math.max(1, Math.round((W - ini) / (paso * g))), real = (W - ini * 2) / n; let p = Math.floor(r() * 5);
+      for (let i = 0; i < n; i++, p = (p + 1 + Math.floor(r() * 2)) % 5) { const w = (w0 + r() * w1) * g, h = (h0 + r() * h1) * g; regalo(x, ini + i * real + (real - w) / 2, y, w, h, p, i % 3); }
+    };
+    fila(base - 12 * g, [54, 22], [58, 38], 76, -22); fila(base, [38, 16], [28, 18], 96, 14);
+  });
 
   // ---------- nieve en toda la página ----------
   const nieve = document.createElement("canvas");

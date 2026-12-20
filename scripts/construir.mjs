@@ -483,7 +483,7 @@ escribir("/", layout({
       <li class="laminado__enlace"><a class="enlace-flecha" href="/envios-y-garantia/">Ver garantía y cuidados ${IC.flecha}</a></li>
     </ul>
   </div>
-</section>`,
+</section>${NAVIDAD ? `\n<div class="nav-regalos" data-regalos aria-hidden="true"></div>` : ""}`,
 }));
 
 // ================= COLECCIONES Y CATEGORÍAS =================
