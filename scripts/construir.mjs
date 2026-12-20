@@ -177,6 +177,7 @@ const IC = {
   destello: svg(`<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.4 2.4M15.3 15.3l2.4 2.4M6.3 17.7l2.4-2.4M15.3 8.7l2.4-2.4"/>`),
   camion: svg(`<path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/>`),
   escudo: svg(`<path d="M12 3l7.5 2.8v5.6c0 4.4-3.2 8.2-7.5 9.1-4.3-.9-7.5-4.7-7.5-9.1V5.8z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>`),
+  foto: svg(`<path d="M4 7.5h3.6L9 5.5h6l1.4 2H20v11H4z"/><circle cx="12" cy="12.8" r="3.4"/>`),
   reloj: svg(`<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>`),
   pago: svg(`<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h3"/>`),
   mano: svg(`<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.5 6.5-6 6.5-2.6 0-4.2-1.4-5.4-3.4L3.8 13.5a1.4 1.4 0 0 1 2.3-1.6L8 14"/>`),
@@ -310,7 +311,6 @@ ${contenido}
     <div class="pie__redes">${redes}</div>
   </div>
   <div class="pie__pago"><h2 class="pie__titulo">Medios de pago</h2><p class="pagos"><img src="/img/pagos/nequi.webp" alt="Nequi" title="Nequi" width="30" height="30" loading="lazy"><img src="/img/pagos/daviplata.webp" alt="Daviplata" title="Daviplata" width="30" height="30" loading="lazy"></p></div>
-  <p class="pie__nota">Las fotos son de referencia; confirmamos disponibilidad por WhatsApp.</p>
   </div>
   <p class="pie__barra" data-pie-barra>© ${new Date().getFullYear()} ${esc(N.marca)} · Tienda virtual desde ${N.desde}</p>
 </footer>
@@ -618,6 +618,7 @@ for (const p of productos) {
       <p class="producto__ref">Ref. ${esc(p.referencia)}</p>
       <p class="producto__precio">${cop(p.precio_venta)}</p>
       <p class="entrega entrega--${p.tipo}">${esPropio ? IC.mano : IC.reloj}<span>${esc(c.sello)}</span></p>
+      <p class="aviso-foto">${IC.foto}<span>Las fotos son de referencia. Confirmamos disponibilidad por WhatsApp.</span></p>
       <div class="compra">
         <div class="compra__fila">
           <span class="etiqueta-campo">Cantidad</span>
@@ -728,7 +729,7 @@ escribir("/arma-tu-pulsera", layout({
   <p class="arma-pagina__intro">Toca las fotos de lo que quieres para tu pulsera y envíanos todo por WhatsApp en un solo mensaje. Te respondemos con el precio y el tiempo de entrega.</p>
   <form class="arma-form" id="tu-pulsera" data-arma novalidate>
     <div class="arma-bloque" data-arma-bloque>
-      <div class="arma-form__cabeza"><h2 class="arma-form__titulo">Materiales</h2><p class="nota">Puedes marcar varias opciones.</p></div>
+      <div class="arma-form__cabeza"><h2 class="arma-form__titulo">Materiales</h2><p class="nota">Puedes marcar varias opciones. Las fotos son de referencia.</p></div>
       <div class="arma-filas">${listaArma("arma-hilo", "Hilo", listasArma.Hilo, true)}${listaArma("arma-balines", "Balines", listasArma.Balines)}${listaArma("arma-neoprenos", "Neoprenos", listasArma.Neoprenos)}${listaArma("arma-herraje", "Herraje", listasArma.Herraje)}
       </div>
     </div>
