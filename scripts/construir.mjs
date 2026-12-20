@@ -172,6 +172,7 @@ const IC = {
   ig: svg(`<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>`),
   tt: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>`,
   fb: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg>`,
+  gmail: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>`,
   destello: svg(`<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.4 2.4M15.3 15.3l2.4 2.4M6.3 17.7l2.4-2.4M15.3 8.7l2.4-2.4"/>`),
   camion: svg(`<path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/>`),
   escudo: svg(`<path d="M12 3l7.5 2.8v5.6c0 4.4-3.2 8.2-7.5 9.1-4.3-.9-7.5-4.7-7.5-9.1V5.8z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>`),
@@ -239,6 +240,7 @@ function layout({ titulo, descripcion, ruta: rutaPagina, imagen = null, contenid
     N.tiktok && `<a class="icono-btn icono-btn--tt" href="${esc(N.tiktok)}" target="_blank" rel="noopener" aria-label="TikTok">${IC.tt}</a>`,
     N.facebook && `<a class="icono-btn" href="${esc(N.facebook)}" target="_blank" rel="noopener" aria-label="Facebook">${IC.fb}</a>`,
     `<a class="icono-btn" href="${enlaceWA(`Hola ${N.marca}, vengo de la página web.`)}" target="_blank" rel="noopener" aria-label="WhatsApp">${IC.wa}</a>`,
+    N.correo && `<a class="icono-btn icono-btn--gmail" href="mailto:${esc(N.correo)}" title="${esc(N.correo)}" aria-label="Correo: ${esc(N.correo)}">${IC.gmail}</a>`,
   ].filter(Boolean).join("");
   const franja = FRANJA.map((t) => `<span>${esc(t)}</span>`).join("");
   return `<!DOCTYPE html>
@@ -301,17 +303,14 @@ ${contenido}
 </main>
 
 <footer class="pie">
-  <div class="contenedor pie__grid">
-  <div class="pie__marca">
+  <div class="contenedor">
+  <div class="pie__fila">
     <a class="logo-enlace" href="/" aria-label="${esc(N.marca)}, inicio"><span class="logo logo--pie">${imgMarca("monograma.png", MARCA.monograma, "logo__mono")}${imgMarca("nombre.png", MARCA.nombre, "logo__nombre", esc(N.marca))}${MARCA.lema ? imgMarca("lema.png", MARCA.lema, "logo__lema", "Joyas en oro laminado 18k") : ""}</span></a>
+    <div class="pie__pago"><h2 class="pie__titulo">Medios de pago</h2><p>Nequi · Daviplata</p></div>
     <div class="pie__redes">${redes}</div>
   </div>
-    <div><h2 class="pie__titulo">Colecciones</h2><a href="${COL.propio.ruta}">${COL.propio.nombre}</a><a href="${COL.encargo.ruta}">${COL.encargo.nombre}</a><a href="/arma-tu-pulsera/">Arma tu pulsera</a><a href="/catalogo/">Buscar joyas</a></div>
-    <div><h2 class="pie__titulo">Ayuda</h2>${PAGINAS.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</div>
-    <div><h2 class="pie__titulo">Contáctanos</h2><a href="${enlaceWA(`Hola ${N.marca}, quiero hacer un pedido.`)}" target="_blank" rel="noopener">WhatsApp ${esc(telefonoVisible)}</a>${N.instagram ? `<a href="${esc(N.instagram)}" target="_blank" rel="noopener">Instagram ${esc(N.instagram_usuario || "")}</a>` : ""}${N.tiktok ? `<a href="${esc(N.tiktok)}" target="_blank" rel="noopener">TikTok ${esc(N.tiktok_usuario || "")}</a>` : ""}<span>${esc(GRATIS)} (Meta)</span></div>
-    <div><h2 class="pie__titulo">Medios de pago</h2><span>Nequi</span><span>Daviplata</span></div>
+  <div class="pie__legal"><span>© ${new Date().getFullYear()} ${esc(N.marca)}</span><span>Las fotos son de referencia; confirmamos disponibilidad por WhatsApp.</span></div>
   </div>
-  <div class="contenedor pie__legal"><span>© ${new Date().getFullYear()} ${esc(N.marca)}. Precios en pesos colombianos (COP).</span><span>Las fotos son de referencia; confirmamos disponibilidad por WhatsApp.</span></div>
 </footer>
 
 <a class="wa-flotante" href="${enlaceWA(`Hola ${N.marca}, vengo de la página web y quiero más información.`)}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${IC.wa}</a>
